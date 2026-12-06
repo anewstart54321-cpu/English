@@ -1,1 +1,725 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Subject–Verb Agreement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 
+<style>
+/* Shared token system (same as Inversion page) */
+:root {
+  --bg: #f7f6f3; --surface: #ffffff; --surface2: #f0ede6;
+  --border: #e2ddd5; --fg: #1a1714; --fg2: #5a534a;
+  --accent: #c0392b; --accent-bg: #fdf2f0;
+  --code-bg: #1e1b18; --code-fg: #f0ede6; --highlight: #fff3c4;
+  --sing-bg: #e8f5e9; --sing-fg: #1b5e20;
+  --pl-bg: #e3f2fd; --pl-fg: #0d47a1;
+  --both-bg: #fff8e1; --both-fg: #6d4c00;
+  --tag-sing: #2e7d32; --tag-sing-fg: #fff;
+  --tag-pl: #1565c0; --tag-pl-fg: #fff;
+  --tag-both: #e65100; --tag-both-fg: #fff;
+  --tag-noun: #6a1b9a; --tag-noun-fg: #fff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18160f; --surface: #231f17; --surface2: #2d2820;
+    --border: #3d3830; --fg: #f0ede6; --fg2: #a89f92;
+    --accent: #e8927c; --accent-bg: #2a1a17;
+    --code-bg: #0e0c08; --code-fg: #e8e2d8; --highlight: #3d3010;
+    --sing-bg: #1b2f1d; --sing-fg: #81c784;
+    --pl-bg: #1a2535; --pl-fg: #64b5f6;
+    --both-bg: #2d2410; --both-fg: #ffca28;
+    --tag-sing: #4caf50; --tag-sing-fg: #0d1a0e;
+    --tag-pl: #42a5f5; --tag-pl-fg: #0d1a2e;
+    --tag-both: #ff9800; --tag-both-fg: #1a0f00;
+    --tag-noun: #ce93d8; --tag-noun-fg: #1a0a2e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18160f; --surface: #231f17; --surface2: #2d2820;
+  --border: #3d3830; --fg: #f0ede6; --fg2: #a89f92;
+  --accent: #e8927c; --accent-bg: #2a1a17;
+  --code-bg: #0e0c08; --code-fg: #e8e2d8; --highlight: #3d3010;
+  --sing-bg: #1b2f1d; --sing-fg: #81c784;
+  --pl-bg: #1a2535; --pl-fg: #64b5f6;
+  --both-bg: #2d2410; --both-fg: #ffca28;
+  --tag-sing: #4caf50; --tag-sing-fg: #0d1a0e;
+  --tag-pl: #42a5f5; --tag-pl-fg: #0d1a2e;
+  --tag-both: #ff9800; --tag-both-fg: #1a0f00;
+  --tag-noun: #ce93d8; --tag-noun-fg: #1a0a2e;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+  padding-block: 0;
+}
+body::before {
+  content:""; position:fixed; inset:0 0 auto;
+  height:env(safe-area-inset-top,0px); z-index:110; background:var(--bg);
+}
+/* Header */
+.site-header {
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:100;
+  background:var(--bg); border-bottom:1px solid var(--border);
+  padding:0.75rem 0; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+}
+.site-header h1 { font-family:'Space Grotesk',sans-serif; font-size:1.1rem; font-weight:700; letter-spacing:-0.02em; white-space:nowrap; }
+.site-header h1 span { color:var(--accent); }
+.search-wrap { flex:1; min-width:160px; max-width:300px; }
+.search-wrap input {
+  width:100%; background:var(--surface2); border:1px solid var(--border);
+  border-radius:6px; padding:0.4rem 0.75rem; font-family:inherit; font-size:0.85rem;
+  color:var(--fg); outline:none; transition:border-color 0.15s;
+}
+.search-wrap input:focus { border-color:var(--accent); }
+.search-wrap input::placeholder { color:var(--fg2); }
+.theme-btn {
+  background:var(--surface2); border:1px solid var(--border); border-radius:6px;
+  padding:0.4rem 0.6rem; cursor:pointer; font-size:0.85rem; color:var(--fg2); line-height:1; white-space:nowrap;
+}
+.theme-btn:hover { color:var(--fg); }
+/* Cat nav */
+.cat-nav {
+  display:flex; gap:0.4rem; overflow-x:auto; padding:0.6rem 0;
+  border-bottom:1px solid var(--border); scrollbar-width:none;
+}
+.cat-nav::-webkit-scrollbar { display:none; }
+.cat-btn {
+  flex-shrink:0; background:var(--surface); border:1px solid var(--border); border-radius:20px;
+  padding:0.3rem 0.85rem; font-size:0.78rem; font-weight:500; color:var(--fg2);
+  cursor:pointer; letter-spacing:0.01em; transition:all 0.15s;
+}
+.cat-btn:hover,.cat-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+/* Main */
+.main { padding-block:1.5rem 3rem; }
+.section-title {
+  font-family:'Space Grotesk',sans-serif; font-size:0.7rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);
+  margin:2.5rem 0 1rem; display:flex; align-items:center; gap:0.75rem;
+}
+.section-title::after { content:""; flex:1; height:1px; background:var(--border); }
+.section-title:first-child { margin-top:0; }
+/* Cards */
+.cards { display:flex; flex-direction:column; gap:0.75rem; }
+.card {
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  overflow:hidden; transition:box-shadow 0.15s;
+}
+.card:hover { box-shadow:0 2px 12px color-mix(in srgb,var(--accent) 10%,transparent); }
+.card-head {
+  display:flex; align-items:flex-start; gap:0.75rem;
+  padding:0.9rem 1rem 0.75rem; cursor:pointer; user-select:none; list-style:none;
+}
+.card-head::-webkit-details-marker { display:none; }
+.trigger-word {
+  font-family:'Space Grotesk',sans-serif; font-size:0.92rem; font-weight:700;
+  color:var(--fg); letter-spacing:-0.01em; flex-shrink:0; min-width:100px;
+}
+.trigger-word code {
+  font-family:'JetBrains Mono',monospace; font-size:0.85rem;
+  background:var(--accent-bg); color:var(--accent); padding:0.1em 0.4em; border-radius:4px;
+}
+.tags { display:flex; flex-wrap:wrap; gap:0.3rem; flex:1; min-width:0; }
+.tag {
+  font-size:0.67rem; font-weight:600; letter-spacing:0.04em;
+  text-transform:uppercase; padding:0.15em 0.5em; border-radius:3px;
+}
+.tag-s  { background:var(--tag-sing); color:var(--tag-sing-fg); }
+.tag-p  { background:var(--tag-pl);   color:var(--tag-pl-fg); }
+.tag-sp { background:var(--tag-both); color:var(--tag-both-fg); }
+.tag-n  { background:var(--tag-noun); color:var(--tag-noun-fg); }
+.tag-g  { background:var(--surface2); color:var(--fg2); border:1px solid var(--border); }
+.chevron { color:var(--fg2); font-size:0.75rem; margin-left:auto; flex-shrink:0; transition:transform 0.2s; }
+details[open] .chevron { transform:rotate(90deg); }
+.card-body { padding:0 1rem 1rem; border-top:1px solid var(--border); }
+/* Compact SVA table */
+.sva-table {
+  width:100%; border-collapse:collapse; font-size:0.82rem; margin:0.6rem 0;
+}
+.sva-table th {
+  font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.71rem;
+  letter-spacing:0.05em; text-transform:uppercase; color:var(--fg2);
+  padding:0.35rem 0.5rem; text-align:left; border-bottom:1px solid var(--border);
+  background:var(--surface2);
+}
+.sva-table td {
+  padding:0.4rem 0.5rem; border-bottom:1px solid var(--border);
+  vertical-align:middle; line-height:1.4;
+}
+.sva-table tr:last-child td { border-bottom:none; }
+.sva-table .c { font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--fg); }
+.sva-table .sing { color:var(--sing-fg); background:var(--sing-bg); padding:0.1em 0.35em; border-radius:3px; font-weight:600; font-size:0.75rem; }
+.sva-table .pl   { color:var(--pl-fg);   background:var(--pl-bg);   padding:0.1em 0.35em; border-radius:3px; font-weight:600; font-size:0.75rem; }
+.sva-table .both { color:var(--both-fg); background:var(--both-bg); padding:0.1em 0.35em; border-radius:3px; font-weight:600; font-size:0.75rem; }
+.sva-table .tag-cell { white-space:nowrap; }
+/* Rule box (like formula) */
+.rule {
+  background:var(--code-bg); color:var(--code-fg);
+  font-family:'JetBrains Mono',monospace; font-size:0.79rem;
+  padding:0.6rem 0.9rem; border-radius:7px; margin:0.65rem 0 0.5rem;
+  line-height:1.65; overflow-x:auto;
+}
+.r-k { color:#e8927c; font-weight:600; }
+.r-s { color:#86efac; }
+.r-p { color:#7dd3fc; }
+.r-n { color:#94a3b8; font-style:italic; }
+/* Note */
+.note {
+  background:var(--accent-bg); border-left:3px solid var(--accent);
+  padding:0.5rem 0.75rem; border-radius:0 6px 6px 0;
+  font-size:0.82rem; color:var(--fg2); margin-top:0.5rem; line-height:1.5;
+}
+.note strong { color:var(--fg); }
+/* Diff grid */
+.diff-box { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.5rem 0; }
+@media (max-width:480px) { .diff-box { grid-template-columns:1fr; } }
+.diff-cell { background:var(--surface2); border-radius:7px; padding:0.6rem 0.75rem; font-size:0.82rem; }
+.diff-cell h4 {
+  font-family:'Space Grotesk',sans-serif; font-size:0.7rem; font-weight:600;
+  letter-spacing:0.08em; text-transform:uppercase; color:var(--fg2); margin-bottom:0.4rem;
+}
+.diff-cell p { color:var(--fg); line-height:1.5; }
+.diff-cell .ex { color:var(--fg2); font-size:0.78rem; margin-top:0.25rem; }
+/* Legend */
+.legend {
+  display:flex; gap:0.75rem; flex-wrap:wrap; padding:0.5rem 0 0.25rem;
+  font-size:0.75rem; color:var(--fg2);
+}
+.leg { display:flex; align-items:center; gap:0.3rem; }
+/* No results */
+#no-results { text-align:center; padding:3rem 1rem; color:var(--fg2); font-size:0.9rem; display:none; }
+.card[hidden], .section-block[hidden] { display:none; }
+</style>
+
+<header class="site-header">
+  <h1>Subject–<span>Verb</span> Agreement</h1>
+  <div class="search-wrap"><input type="text" id="search" placeholder="Search constructions…" autocomplete="off"></div>
+  <button class="theme-btn" id="theme-toggle">◑ Theme</button>
+</header>
+
+<div class="cat-nav">
+  <button class="cat-btn active" data-cat="all">All</button>
+  <button class="cat-btn" data-cat="uncountable">Uncountable</button>
+  <button class="cat-btn" data-cat="s-nouns">-s Nouns</button>
+  <button class="cat-btn" data-cat="pronouns">Pronouns</button>
+  <button class="cat-btn" data-cat="none">None</button>
+  <button class="cat-btn" data-cat="each-every">Each/Every/Either</button>
+  <button class="cat-btn" data-cat="quantifiers">Quantifiers</button>
+  <button class="cat-btn" data-cat="number">Number/Amount</button>
+  <button class="cat-btn" data-cat="compound">Compound Subjects</button>
+  <button class="cat-btn" data-cat="special">Special</button>
+</div>
+
+<div class="main">
+<div id="no-results">No matching rules found.</div>
+
+<div class="legend">
+  <span class="leg"><span class="tag tag-s">S</span> Singular verb</span>
+  <span class="leg"><span class="tag tag-p">P</span> Plural verb</span>
+  <span class="leg"><span class="tag tag-sp">S/P</span> Either</span>
+  <span class="leg"><span class="tag tag-g">Tag</span> Question tag pronoun</span>
+</div>
+
+<!-- ══ 1. UNCOUNTABLE ══ -->
+<section class="section-block" data-cat="uncountable">
+  <div class="section-title">Uncountable Nouns</div>
+  <div class="cards">
+
+    <details class="card" data-cat="uncountable" data-keywords="uncountable information advice furniture equipment money news always singular">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Always Singular</code></span>
+        <div class="tags"><span class="tag tag-s">Singular</span><span class="tag tag-g">it tag</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">Uncountable noun</span> → always <span class="r-s">singular verb</span> + <span class="r-n">tag: it</span></div>
+        <table class="sva-table">
+          <thead><tr><th>Noun</th><th>Verb</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td class="c">information, advice, furniture, equipment, luggage, news, money, bread, water, gold</td><td><span class="sing">Singular</span></td><td>The information <strong>is</strong> useful, isn't it?</td></tr>
+          </tbody>
+        </table>
+        <div class="rule"><span class="r-k">A piece / item / bit of</span> + uncountable → <span class="r-s">singular</span><br><span class="r-k">Two pieces / several items of</span> + uncountable → <span class="r-p">plural</span></div>
+        <div class="note"><strong>Uncountable nouns with dual use:</strong> chicken/chickens, paper/papers, experience/experiences, glass/glasses, work/works, light/lights — verb follows the intended meaning (mass vs countable).</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 2. -S NOUNS ══ -->
+<section class="section-block" data-cat="s-nouns">
+  <div class="section-title">Nouns Ending in -s</div>
+  <div class="cards">
+
+    <details class="card" data-cat="s-nouns" data-keywords="news mathematics physics economics politics statistics linguistics ethics athletics billiards measles mumps gymnastics electronics">
+      <summary class="card-head">
+        <span class="trigger-word"><code>-s nouns → Singular</code></span>
+        <div class="tags"><span class="tag tag-s">Singular</span><span class="tag tag-g">it tag</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">Subject/field/disease nouns ending -s</span> → <span class="r-s">singular</span> + <span class="r-n">tag: it</span></div>
+        <table class="sva-table">
+          <thead><tr><th>Category</th><th>Nouns</th></tr></thead>
+          <tbody>
+            <tr><td>News/Media</td><td class="c">news</td></tr>
+            <tr><td>Academic subjects</td><td class="c">mathematics, physics, economics, politics (as field), statistics (as subject), linguistics, ethics, electronics</td></tr>
+            <tr><td>Sports/Activities</td><td class="c">athletics, billiards, gymnastics, aerobics</td></tr>
+            <tr><td>Diseases</td><td class="c">measles, mumps</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <strong>Exceptions with meaning shift:</strong><br>
+          • <em>Statistics</em> (subject) → singular | <em>statistics</em> (numerical data) → <strong>plural</strong><br>
+          • <em>Politics</em> (field) → singular | <em>politics</em> (individual activities) → plural<br>
+          • <em>Economics</em> (subject) → singular | <em>economics of the project</em> → singular<br>
+          • <em>Outskirts, premises</em> → always <strong>plural</strong>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="s-nouns" data-keywords="scissors trousers pants shorts spectacles glasses pliers tongs goods belongings earnings surroundings congratulations savings outskirts premises wages thanks always plural">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Always Plural</code></span>
+        <div class="tags"><span class="tag tag-p">Plural</span><span class="tag tag-g">they tag</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">Paired/collective nouns</span> → always <span class="r-p">plural</span> + <span class="r-n">tag: they</span></div>
+        <p style="font-size:0.82rem;color:var(--fg2);margin:0.5rem 0 0.3rem">scissors, trousers, pants, shorts, spectacles, glasses (eyewear), pliers, tongs, goods, belongings, earnings, surroundings, congratulations, savings, outskirts, premises, wages, thanks</p>
+        <div class="note"><strong>With "a pair of":</strong> A pair of scissors <strong>is</strong> missing, isn't <strong>it</strong>? — verb becomes singular, tag becomes "it".</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 3. INDEFINITE PRONOUNS ══ -->
+<section class="section-block" data-cat="pronouns">
+  <div class="section-title">Indefinite Pronouns</div>
+  <div class="cards">
+
+    <details class="card" data-cat="pronouns" data-keywords="someone somebody anyone anybody everyone everybody no one nobody something anything everything nothing each every one either neither singular">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Always Singular</code></span>
+        <div class="tags"><span class="tag tag-s">Singular</span><span class="tag tag-g">they/it tag</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule">
+          <span class="r-k">-one / -body</span> → <span class="r-s">singular verb</span>, <span class="r-n">tag: they</span><br>
+          <span class="r-k">-thing / nothing / each / every one / either / neither</span> → <span class="r-s">singular verb</span>, <span class="r-n">tag: it / they</span>
+        </div>
+        <table class="sva-table">
+          <thead><tr><th>Group</th><th>Pronouns</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td>-one / -body</td><td class="c">someone, somebody, anyone, anybody, everyone, everybody, no one, nobody</td><td><span class="tag tag-g">they</span></td></tr>
+            <tr><td>-thing</td><td class="c">something, anything, everything, nothing</td><td><span class="tag tag-g">it</span></td></tr>
+            <tr><td>Distributive</td><td class="c">each, every one, each one, either, neither</td><td><span class="tag tag-g">they / it</span></td></tr>
+          </tbody>
+        </table>
+        <div class="note">Everyone <strong>is</strong> ready, aren't <strong>they</strong>? | Something <strong>is</strong> wrong, isn't <strong>it</strong>? | Each of them <strong>has</strong> arrived, haven't <strong>they</strong>?</div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="pronouns" data-keywords="both few a few many several others plural">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Always Plural</code></span>
+        <div class="tags"><span class="tag tag-p">Plural</span><span class="tag tag-g">they tag</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">both, few, a few, the few, many, several, others, many others, few others, several others</span> → <span class="r-p">plural</span>, <span class="r-n">tag: they</span></div>
+        <div class="note">Both <strong>are</strong> present, aren't <strong>they</strong>? | Few <strong>know</strong> the truth, do <strong>they</strong>?</div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="pronouns" data-keywords="some any no all most more enough depends noun">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Some / Any / No / All / Most / More / Enough</code></span>
+        <div class="tags"><span class="tag tag-sp">S or P</span><span class="tag tag-g">depends on noun</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">[Quantifier]</span> + uncountable noun → <span class="r-s">singular</span> (it)<br><span class="r-k">[Quantifier]</span> + plural noun → <span class="r-p">plural</span> (they)</div>
+        <table class="sva-table">
+          <thead><tr><th>Expression</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td>Some/Any/No/All/Most/More/Enough + <em>uncountable</em></td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td>Some/Any/No/All/Most/More/Enough + <em>plural noun</em></td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td>No + <em>singular noun</em></td><td><span class="sing">Singular</span></td><td>it/he/she</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Some water <strong>is</strong> missing, isn't <strong>it</strong>? | Some students <strong>are</strong> missing, aren't <strong>they</strong>?</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 4. NONE ══ -->
+<section class="section-block" data-cat="none">
+  <div class="section-title">None and Its Variations</div>
+  <div class="cards">
+
+    <details class="card" data-cat="none" data-keywords="none of singular plural">
+      <summary class="card-head">
+        <span class="trigger-word"><code>None of…</code></span>
+        <div class="tags"><span class="tag tag-sp">S or P</span><span class="tag tag-g">depends on noun</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">None of</span> + uncountable/singular → <span class="r-s">singular</span><br><span class="r-k">None of</span> + plural noun → <span class="r-s">singular</span> (formal) or <span class="r-p">plural</span> (informal)</div>
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">None of + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">None of + singular noun</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">None of + plural noun</td><td><span class="both">S or P</span></td><td>they</td></tr>
+            <tr><td class="c">None of them/us/you</td><td><span class="both">S or P</span></td><td>they/we/you</td></tr>
+            <tr><td class="c">None whatsoever</td><td>depends on referent</td><td>it/they</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><strong>Tag pronoun rule:</strong> The tag reflects the natural pronoun for the people discussed — in modern English, <em>they</em> is the natural default for people.<br>None of the information <strong>is</strong> useful, is <strong>it</strong>? | None of the students <strong>are</strong> present, are <strong>they</strong>?</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 5. EACH / EVERY / EITHER / NEITHER ══ -->
+<section class="section-block" data-cat="each-every">
+  <div class="section-title">Each, Every, Either and Neither</div>
+  <div class="cards">
+
+    <details class="card" data-cat="each-every" data-keywords="each every either neither singular every single every a and b">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Each / Every / Either / Neither</code></span>
+        <div class="tags"><span class="tag tag-s">Singular</span><span class="tag tag-g">he/she/it or they</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">Each/Every/Either/Neither</span> → always <span class="r-s">singular verb</span><br><span class="r-n">Tag pronoun depends on referent, not grammatical number</span></div>
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">Each + singular noun</td><td><span class="sing">Singular</span></td><td>he/she/it</td></tr>
+            <tr><td class="c">Each of + plural noun</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">Each one of / Every one of + plural</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">Every + singular noun</td><td><span class="sing">Singular</span></td><td>he/she/it</td></tr>
+            <tr><td class="c">Every single + singular noun</td><td><span class="sing">Singular</span></td><td>he/she/it</td></tr>
+            <tr><td class="c">Every A and every B</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">Either / Neither + singular noun</td><td><span class="sing">Singular</span></td><td>he/she/it</td></tr>
+            <tr><td class="c">Either / Neither of + plural noun</td><td><span class="sing">Singular</span> (formal)</td><td>they</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Each boy <strong>has</strong> a pen, doesn't <strong>he</strong>? | Each of the boys <strong>has</strong> a pen, don't <strong>they</strong>? | Every one of them <strong>is</strong> responsible, aren't <strong>they</strong>?</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 6. QUANTIFIERS (Few/Little/Many/Much) ══ -->
+<section class="section-block" data-cat="quantifiers">
+  <div class="section-title">Few, Little, Many, Much and Similar</div>
+  <div class="cards">
+
+    <details class="card" data-cat="quantifiers" data-keywords="few little many much many a great deal plenty lots lot a lot">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Few / Little / Many / Much</code></span>
+        <div class="tags"><span class="tag tag-sp">S or P</span><span class="tag tag-g">depends on type</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule">
+          <span class="r-k">Few / A few / The few / Many</span> + plural → <span class="r-p">plural</span> (they)<br>
+          <span class="r-k">Little / A little / Much / Many a</span> + uncountable/singular → <span class="r-s">singular</span> (it/he/she)<br>
+          <span class="r-k">A lot of / Lots of / Plenty of</span> → depends on noun
+        </div>
+        <table class="sva-table">
+          <thead><tr><th>Expression</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">Few/A few/The few/Very few/Quite a few + plural</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">Little/A little/The little/Much + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">Many + plural noun</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">Many a + singular noun</td><td><span class="sing">Singular</span></td><td>he/she</td></tr>
+            <tr><td class="c">A great/good many + plural</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">A lot of/Lots of/Plenty of + plural</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">A lot of/Plenty of + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">A great/good deal of + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">A mass of + plural</td><td><span class="pl">Usually plural</span></td><td>they</td></tr>
+            <tr><td class="c">A mass of + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Many a student <strong>has</strong> failed, hasn't <strong>he</strong>? | A little water <strong>is</strong> left, isn't <strong>it</strong>?</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 7. NUMBER / AMOUNT ══ -->
+<section class="section-block" data-cat="number">
+  <div class="section-title">Number, Amount, Quantity and Fractions</div>
+  <div class="cards">
+
+    <details class="card" data-cat="number" data-keywords="a number the number amount quantity great deal fraction percentage majority half">
+      <summary class="card-head">
+        <span class="trigger-word"><code>A number / The number / Amount / Quantity</code></span>
+        <div class="tags"><span class="tag tag-sp">S or P</span><span class="tag tag-g">a vs the matters</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule">
+          <span class="r-k">A number of</span> + plural → <span class="r-p">plural</span><br>
+          <span class="r-k">The number of</span> + plural → <span class="r-s">singular</span><br>
+          <span class="r-k">An/A large/great amount of</span> + uncountable → <span class="r-s">singular</span><br>
+          <span class="r-k">A quantity of</span> + uncountable → <span class="r-s">singular</span> (usually)
+        </div>
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">A number of + plural</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">The number of + plural</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">A large/great number of + plural</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">The total/exact number of + plural</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">An/A large/great amount of + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">A quantity/large quantity of + uncountable</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><strong>Fractions &amp; percentages:</strong> verb follows the noun after "of".<br>
+          Half/One-third/Two-thirds/A percentage/The majority/A minority/The rest/The remainder of + <em>plural</em> → <span style="color:var(--pl-fg)">plural</span> | + <em>uncountable</em> → <span style="color:var(--sing-fg)">singular</span><br>
+          The majority of people <strong>are</strong> satisfied. | Half of the money <strong>is</strong> missing.
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 8. COMPOUND SUBJECTS ══ -->
+<section class="section-block" data-cat="compound">
+  <div class="section-title">Compound Subjects and Conjunctions</div>
+  <div class="cards">
+
+    <details class="card" data-cat="compound" data-keywords="and together with as well as along with in addition to both">
+      <summary class="card-head">
+        <span class="trigger-word"><code>A and B / A together with B</code></span>
+        <div class="tags"><span class="tag tag-p">Plural (and)</span><span class="tag tag-s">Singular (with)</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule">
+          <span class="r-k">A and B</span> → <span class="r-p">plural</span> (they)<br>
+          <span class="r-k">A together with/as well as/along with/in addition to B</span> → verb agrees with <span class="r-s">A</span> alone
+        </div>
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">A and B / A and B and C / Both A and B</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">A together with/as well as/along with/in addition to B</td><td>Agrees with A</td><td>pronoun for A</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <strong>Exceptions — A and B → Singular:</strong> combined ideas (bread and butter, law and order, slow and steady) → it | same person (the poet and philosopher) → he/she.<br>
+          Every A and every B / Each A and each B → <strong>singular</strong>, tag: <strong>they</strong>.
+        </div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="compound" data-keywords="either or neither nor not but nearest subject proximity">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Either…or / Neither…nor / Not…but</code></span>
+        <div class="tags"><span class="tag tag-sp">Nearest Subject</span><span class="tag tag-g">pronoun for nearest</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">Either A or B / Neither A nor B / Not A but B / Not only A but also B</span><br>→ verb agrees with <span class="r-s">the nearer subject (B)</span></div>
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb follows</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">Either A or B</td><td>B</td><td>pronoun for B</td></tr>
+            <tr><td class="c">Neither A nor B</td><td>B</td><td>pronoun for B</td></tr>
+            <tr><td class="c">Not A but B</td><td>B</td><td>pronoun for B</td></tr>
+            <tr><td class="c">Not only A but also B</td><td>B</td><td>pronoun for B</td></tr>
+            <tr><td class="c">A or B or C</td><td>nearest (C)</td><td>pronoun for C</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Either the teacher or the students <strong>are</strong> responsible, aren't <strong>they</strong>? | Either the students or the teacher <strong>is</strong> responsible, isn't <strong>he</strong>?</div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="compound" data-keywords="but except besides excluding including everyone nobody all">
+      <summary class="card-head">
+        <span class="trigger-word"><code>But / Except / Besides / Excluding / Including</code></span>
+        <div class="tags"><span class="tag tag-s">Agrees with A</span><span class="tag tag-g">pronoun for A</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">A but/except/besides/excluding/including B</span> → verb agrees with <span class="r-s">A</span></div>
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">Everyone but A</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">Nobody but A</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">All but A</td><td>depends on referent</td><td>they/it</td></tr>
+            <tr><td class="c">Everyone/Everybody except A</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">A, but not / except / excluding / including / besides B</td><td>Agrees with A</td><td>pronoun for A</td></tr>
+          </tbody>
+        </table>
+        <div class="note">In <em>everyone except Rahim</em>, subject is <em>everyone</em> (singular). Tag: they (singular "they").<br>Between/among — prepositions only; do <strong>not</strong> affect SVA. The relationship between A and B → singular.</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ 9. SPECIAL CONSTRUCTIONS ══ -->
+<section class="section-block" data-cat="special">
+  <div class="section-title">Special Numerical and Structural Constructions</div>
+  <div class="cards">
+
+    <details class="card" data-cat="special" data-keywords="one of the only one more than pair couple series set variety kind">
+      <summary class="card-head">
+        <span class="trigger-word"><code>One of / More than / Pair / Series / Kind</code></span>
+        <div class="tags"><span class="tag tag-sp">S or P</span><span class="tag tag-g">watch relative clauses</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <table class="sva-table">
+          <thead><tr><th>Construction</th><th>Verb</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td class="c">One of + plural noun</td><td><span class="sing">Singular</span></td><td>they</td></tr>
+            <tr><td class="c">One of those who…</td><td><span class="pl">Plural in relative clause</span></td><td>they</td></tr>
+            <tr><td class="c">The only one who…</td><td><span class="sing">Singular in relative clause</span></td><td>he/she/it</td></tr>
+            <tr><td class="c">More than one + singular noun</td><td><span class="sing">Singular</span></td><td>he/she</td></tr>
+            <tr><td class="c">More than two + plural noun</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">One and a half + plural (one total amount)</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">One or two + plural noun</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">A pair of + plural noun</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">Two pairs of + plural noun</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">A couple of + plural noun</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">A series / A set / A variety of + plural</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">Two series / Different kinds of + plural</td><td><span class="pl">Plural</span></td><td>they</td></tr>
+            <tr><td class="c">The variety of + plural</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+            <tr><td class="c">A kind of + singular noun</td><td><span class="sing">Singular</span></td><td>it</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><strong>Relative clause warning:</strong> He is one of those who <strong>work</strong> hard, aren't <strong>they</strong>? (tag refers to main clause subject: isn't <strong>he</strong>?) | He is the only one who <strong>works</strong> hard, isn't <strong>he</strong>?</div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="special" data-keywords="let lets let us imperative shall will tag">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Let's / Let us / Let me / Imperative</code></span>
+        <div class="tags"><span class="tag tag-g">shall we / will you</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="rule"><span class="r-k">Let's / Let us</span> + V1 → <span class="r-n">tag: shall we?</span><br><span class="r-k">Let me / Let him / Let her / Let them</span> + V1 → <span class="r-n">tag: will you?</span></div>
+        <div class="note">He works hard, doesn't <strong>he</strong>? | He doesn't work hard, does <strong>he</strong>?</div>
+      </div>
+    </details>
+
+    <details class="card" data-cat="special" data-keywords="common mistakes corrections none always singular collective">
+      <summary class="card-head">
+        <span class="trigger-word"><code>Important Corrections</code></span>
+        <div class="tags"><span class="tag tag-g">exam traps</span></div>
+        <span class="chevron">›</span>
+      </summary>
+      <div class="card-body">
+        <div class="diff-box">
+          <div class="diff-cell">
+            <h4>❌ Oversimplified</h4>
+            <p class="ex">None is always singular.</p>
+            <p class="ex">Collective nouns always singular.</p>
+            <p class="ex">Either of always singular in every context.</p>
+            <p class="ex">Everyone → he in tags.</p>
+            <p class="ex">"A number of" and "the number of" are the same.</p>
+            <p class="ex">Any is always singular.</p>
+            <p class="ex">Nouns ending in -s are plural.</p>
+            <p class="ex">Nearest noun always controls the verb.</p>
+          </div>
+          <div class="diff-cell">
+            <h4>✅ Accurate</h4>
+            <p class="ex">None can be singular <em>or</em> plural.</p>
+            <p class="ex">Can be singular or plural depending on meaning.</p>
+            <p class="ex">Singular (formal); plural in informal usage.</p>
+            <p class="ex">Singular <em>they</em> is standard in modern English.</p>
+            <p class="ex">A number of → plural; the number of → singular.</p>
+            <p class="ex">Depends on the noun it refers to.</p>
+            <p class="ex">News, maths, physics etc. are singular.</p>
+            <p class="ex">Only certain constructions use proximity agreement.</p>
+          </div>
+        </div>
+        <div class="rule" style="margin-top:0.75rem">
+          <span class="r-n">5-step SVA method:</span><br>
+          1. <span class="r-k">Find the grammatical subject</span> — ignore "along with / as well as / of / including"<br>
+          2. <span class="r-k">Determine its number</span> — singular, plural, uncountable, collective, pronoun<br>
+          3. <span class="r-k">Check special quantifiers</span> — each, every, none, all, most, a number of…<br>
+          4. <span class="r-k">Check conjunctions</span> — and, or, nor, either…or, neither…nor, not only…but also<br>
+          5. <span class="r-k">Determine tag separately</span> — pronoun = natural referent, not always grammatical number
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme-toggle');
+let theme = null;
+try { theme = localStorage.getItem('sva-theme'); } catch(e) {}
+if (theme) root.setAttribute('data-theme', theme);
+themeBtn.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('sva-theme', next); } catch(e) {}
+});
+
+const catBtns = document.querySelectorAll('.cat-btn');
+const sections = document.querySelectorAll('.section-block');
+const cards = document.querySelectorAll('.card');
+let activeCat = 'all';
+
+catBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    catBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  cards.forEach(card => {
+    const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+    const kw = (card.dataset.keywords || '') + ' ' + card.textContent;
+    const qOk = !q || kw.toLowerCase().includes(q);
+    card.hidden = !(catOk && qOk);
+  });
+  sections.forEach(sec => {
+    const catOk = activeCat === 'all' || sec.dataset.cat === activeCat;
+    const hasVisible = [...sec.querySelectorAll('.card')].some(c => !c.hidden);
+    sec.hidden = !(catOk && hasVisible);
+  });
+  document.getElementById('no-results').style.display =
+    [...cards].some(c => !c.hidden) ? 'none' : 'block';
+}
+</script>
+
+</body></html>
