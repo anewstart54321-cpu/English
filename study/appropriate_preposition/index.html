@@ -1,1 +1,1589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Appropriate Prepositions: Synonym Clusters</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface2: #f0ede6;
+  --border: #e2ddd5;
+  --fg: #1a1714;
+  --fg2: #5a534a;
+  --accent: #c0392b;
+  --accent2: #e8927c;
+  --accent-bg: #fdf2f0;
+  --code-bg: #1e1b18;
+  --code-fg: #f0ede6;
+  --highlight: #fff3c4;
+  --tag-num: #1a1714;
+  --tag-num-fg: #f7f6f3;
+  --tag-neg: #c0392b;
+  --tag-neg-fg: #fff;
+  --tag-bn: #2563eb;
+  --tag-bn-fg: #fff;
+  --star: #d97706;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18160f;
+    --surface: #231f17;
+    --surface2: #2d2820;
+    --border: #3d3830;
+    --fg: #f0ede6;
+    --fg2: #a89f92;
+    --accent: #e8927c;
+    --accent2: #c0392b;
+    --accent-bg: #2a1a17;
+    --code-bg: #0e0c08;
+    --code-fg: #e8e2d8;
+    --highlight: #3d3010;
+    --tag-num: #f0ede6;
+    --tag-num-fg: #18160f;
+    --tag-neg: #e8927c;
+    --tag-neg-fg: #18160f;
+    --tag-bn: #60a5fa;
+    --tag-bn-fg: #18160f;
+    --star: #fbbf24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18160f;
+  --surface: #231f17;
+  --surface2: #2d2820;
+  --border: #3d3830;
+  --fg: #f0ede6;
+  --fg2: #a89f92;
+  --accent: #e8927c;
+  --accent2: #c0392b;
+  --accent-bg: #2a1a17;
+  --code-bg: #0e0c08;
+  --code-fg: #e8e2d8;
+  --highlight: #3d3010;
+  --tag-num: #f0ede6;
+  --tag-num-fg: #18160f;
+  --tag-neg: #e8927c;
+  --tag-neg-fg: #18160f;
+  --tag-bn: #60a5fa;
+  --tag-bn-fg: #18160f;
+  --star: #fbbf24;
+  color-scheme: dark;
+}
 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 110;
+  background: var(--bg);
+}
+
+.site-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.site-header h1 span { color: var(--accent); }
+
+.meta-badge {
+  font-size: 0.74rem;
+  color: var(--fg2);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.search-wrap {
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+  margin-left: auto;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap input::placeholder { color: var(--fg2); }
+
+.ctrl-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  color: var(--fg2);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ctrl-btn:hover { color: var(--fg); border-color: var(--fg2); }
+
+/* ── Legend Bar ── */
+.legend-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--fg2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+.legend-bar strong { color: var(--fg); }
+.legend-bar code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  background: var(--surface2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  color: var(--fg);
+}
+
+/* ── Category nav ── */
+.cat-nav {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.cat-nav::-webkit-scrollbar { display: none; }
+
+.cat-btn {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--fg2);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.15s;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Main layout ── */
+.main { padding-block: 1.25rem 3.5rem; }
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 2.25rem 0 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-title:first-child { margin-top: 0; }
+
+/* ── Cards ── */
+.cards { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.card:hover { box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 10%, transparent); }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+.card-head::-webkit-details-marker { display: none; }
+
+.trigger-word {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+.trigger-word code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 0.12em 0.42em;
+  border-radius: 4px;
+  margin-right: 0.25rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.15em 0.55em;
+  border-radius: 4px;
+}
+.tag-num { background: var(--tag-num); color: var(--tag-num-fg); font-family: 'JetBrains Mono', monospace; }
+.tag-bn { background: var(--surface2); color: var(--fg2); border: 1px solid var(--border); font-family: 'Noto Sans Bengali', sans-serif; font-weight: 500; }
+.tag-count { background: var(--highlight); color: var(--fg); }
+.tag-neg { background: var(--tag-neg); color: var(--tag-neg-fg); }
+
+.chevron {
+  color: var(--fg2);
+  font-size: 0.9rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+details[open] .chevron { transform: rotate(90deg); }
+
+.card-body { padding: 0 1rem 1rem; border-top: 1px solid var(--border); }
+
+/* ── Rule / Formula box ── */
+.formula {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 7px;
+  margin: 0.75rem 0 0.65rem;
+  line-height: 1.55;
+}
+.formula strong {
+  color: #e8927c;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+.formula i {
+  color: #fde68a;
+}
+
+/* ── Tables ── */
+.tense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0.4rem 0;
+}
+.tense-table th {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.tense-table td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.65;
+}
+.tense-table tr:last-child td { border-bottom: none; }
+
+.branch-key code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  display: inline-block;
+}
+.branch-note {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--fg2);
+  margin-top: 0.15rem;
+}
+.branch-items strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.branch-items i {
+  color: var(--fg2);
+}
+.star {
+  color: var(--star);
+  font-size: 0.82em;
+  vertical-align: baseline;
+}
+.dot {
+  color: var(--fg2);
+  opacity: 0.55;
+  padding: 0 0.15rem;
+}
+
+.trap-pair {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.trap-ex {
+  color: var(--fg2);
+  font-size: 0.82rem;
+}
+
+/* ── Notes ── */
+.note {
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  padding: 0.6rem 0.8rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.83rem;
+  color: var(--fg);
+  margin-top: 0.65rem;
+  line-height: 1.6;
+}
+.note strong { color: var(--accent); }
+
+/* ── No results ── */
+#no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--fg2);
+  font-size: 0.9rem;
+  display: none;
+}
+
+.card[hidden], .section-block[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .tense-table, .tense-table tbody, .tense-table tr, .tense-table td {
+    display: block;
+    width: 100%;
+  }
+  .tense-table thead { display: none; }
+  .tense-table tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tense-table td {
+    border-bottom: none;
+    padding: 0.15rem 0.25rem;
+  }
+  .trap-pair { white-space: normal; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Appropriate <span>Prepositions</span></h1>
+  <span class="meta-badge">Dec 6, 2026 · @Sabbir</span>
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search word, preposition, or Bangla…" autocomplete="off">
+  </div>
+  <button class="ctrl-btn" id="toggle-all" title="Expand or Collapse all cards">Collapse All</button>
+  <button class="ctrl-btn" id="theme-toggle">◑ Theme</button>
+</header>
+
+<div class="legend-bar">
+  <span><strong>How to read:</strong> Each card is one synonym cluster; each row is a preposition branch.</span>
+  <span><span class="star">★</span> = common extra not in lecture list</span>
+  <span><code>A / B</code> = both fit</span>
+  <span><code>A (x) / B (y)</code> = pick by meaning</span>
+</div>
+
+<div class="cat-nav" id="cat-nav">
+  <button class="cat-btn active" data-cat="all">All (29)</button><button class="cat-btn" data-cat="emotions">Emotions &amp; Reactions</button><button class="cat-btn" data-cat="desire-interest">Interest, Desire &amp; Habit</button><button class="cat-btn" data-cat="agreement-conflict">Agreement &amp; Conflict</button><button class="cat-btn" data-cat="relation-comparison">Similarity, Relation &amp; Rank</button><button class="cat-btn" data-cat="cause-effect">Cause, Benefit &amp; Action</button><button class="cat-btn" data-cat="social-speech">Social, Blame &amp; Speech</button><button class="cat-btn" data-cat="place-time-traps">Place, Time &amp; Exam Traps</button>
+</div>
+
+<div class="main">
+  <div id="no-results">No matching prepositions or clusters found.</div>
+  <section class="section-block" data-cat="emotions">
+      <div class="section-title">Emotions &amp; Reactions</div>
+      <div class="cards">
+        <details class="card" data-cat="emotions" data-keywords="anger, annoyance &amp; dislike রাগ, বিরক্তি, ঘৃণা anger takes with (a person) and at / about (a thing); dislike words mostly take to. angry: angry with (person) for (act) · angry at / about (thing) · furious with / at ★ · cross with ★ · indignant at / with ★ annoyed: annoyed with (person) · annoyed at / by (thing) · irritated with / at / by ★ · displeased with / at · disgusted with / at fed up: fed up with ★ · sick of ★ · tired of · weary of ★ · tired from (exhausted) ★ looks &amp; shouts: frown at · scowl at ★ · glare at ★ · sneer at ★ · shout at ★ · bark at dislike: averse to · aversion to · dislike to / for · antipathy to (thing) / against (person) · apathy towards · abhorrence of · hatred of / for ★ · contempt for / of · disgust at ★ · allergic to ★ hostility: hostile to · inimical to · opposed to · object to ★ · protest against ★ · prejudice against · bias against / towards · resentment against / at ★ · jealous of ★ · envy at / of · envious of revenge: avenge on (person) for (wrong) · revenge on / against ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>2.</code> Anger, Annoyance &amp; Dislike</span>
+            <div class="tags"><span class="tag tag-num">#2</span><span class="tag tag-bn">রাগ, বিরক্তি, ঘৃণা</span><span class="tag tag-count">7 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Anger takes <strong>with</strong> (a person) and <strong>at / about</strong> (a thing); dislike words mostly take <strong>to</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>angry</code></td>
+          <td class="branch-items">angry <strong>with</strong> (person) <strong>for</strong> (act) <span class="dot">·</span> angry <strong>at / about</strong> (thing) <span class="dot">·</span> furious <strong>with / at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> cross <strong>with</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> indignant <strong>at / with</strong> <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>annoyed</code></td>
+          <td class="branch-items">annoyed <strong>with</strong> (person) <span class="dot">·</span> annoyed <strong>at / by</strong> (thing) <span class="dot">·</span> irritated <strong>with / at / by</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> displeased <strong>with / at</strong> <span class="dot">·</span> disgusted <strong>with / at</strong></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>fed up</code></td>
+          <td class="branch-items">fed up <strong>with</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> sick <strong>of</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> tired <strong>of</strong> <span class="dot">·</span> weary <strong>of</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> tired <strong>from</strong> (exhausted) <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>looks &amp; shouts</code></td>
+          <td class="branch-items">frown <strong>at</strong> <span class="dot">·</span> scowl <strong>at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> glare <strong>at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> sneer <strong>at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> shout <strong>at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> bark <strong>at</strong></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>dislike</code></td>
+          <td class="branch-items">averse <strong>to</strong> <span class="dot">·</span> aversion <strong>to</strong> <span class="dot">·</span> dislike <strong>to / for</strong> <span class="dot">·</span> antipathy <strong>to</strong> (thing) / <strong>against</strong> (person) <span class="dot">·</span> apathy <strong>towards</strong> <span class="dot">·</span> abhorrence <strong>of</strong> <span class="dot">·</span> hatred <strong>of / for</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> contempt <strong>for / of</strong> <span class="dot">·</span> disgust <strong>at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> allergic <strong>to</strong> <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>hostility</code></td>
+          <td class="branch-items">hostile <strong>to</strong> <span class="dot">·</span> inimical <strong>to</strong> <span class="dot">·</span> opposed <strong>to</strong> <span class="dot">·</span> object <strong>to</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> protest <strong>against</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> prejudice <strong>against</strong> <span class="dot">·</span> bias <strong>against / towards</strong> <span class="dot">·</span> resentment <strong>against / at</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> jealous <strong>of</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> envy <strong>at / of</strong> <span class="dot">·</span> envious <strong>of</strong></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>revenge</code></td>
+          <td class="branch-items">avenge <strong>on</strong> (person) <strong>for</strong> (wrong) <span class="dot">·</span> revenge <strong>on / against</strong> <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="emotions" data-keywords="fear, worry &amp; caution ভয়, দুশ্চিন্তা, সতর্কতা fear takes of; worry takes about; someone&#x27;s safety takes for. of: afraid of · fearful of · fear of · scared of ★ · terrified of ★ · frightened of / at ★ · apprehensive of / about · dread of ★ · beware of · cautious of · wary of ★ about: anxious about · worried about ★ · nervous about ★ · uneasy about ★ · concerned about ★ · careful about for: fear for (safety) · alarmed for (safety) · anxious for (eager / for someone&#x27;s safety) · concerned for (welfare) at / by: alarmed at / by · horrified at ★ · startled at ★ · tremble at ★ caution: caution against · guard against · careful of / about · mindful of · vigilant against ★ · on guard against ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>3.</code> Fear, Worry &amp; Caution</span>
+            <div class="tags"><span class="tag tag-num">#3</span><span class="tag tag-bn">ভয়, দুশ্চিন্তা, সতর্কতা</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Fear takes <strong>of</strong>; worry takes <strong>about</strong>; someone&#x27;s safety takes <strong>for</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>of</code></td>
+          <td class="branch-items">afraid of <span class="dot">·</span> fearful of <span class="dot">·</span> fear of <span class="dot">·</span> scared of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> terrified of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> frightened of / at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> apprehensive of / about <span class="dot">·</span> dread of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> beware of <span class="dot">·</span> cautious of <span class="dot">·</span> wary of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>about</code></td>
+          <td class="branch-items">anxious about <span class="dot">·</span> worried about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> nervous about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> uneasy about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> concerned about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> careful about</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>for</code></td>
+          <td class="branch-items">fear for (safety) <span class="dot">·</span> alarmed for (safety) <span class="dot">·</span> anxious for (eager / for someone&#x27;s safety) <span class="dot">·</span> concerned for (welfare)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>at / by</code></td>
+          <td class="branch-items">alarmed at / by <span class="dot">·</span> horrified at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> startled at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> tremble at <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>caution</code></td>
+          <td class="branch-items">caution against <span class="dot">·</span> guard against <span class="dot">·</span> careful of / about <span class="dot">·</span> mindful of <span class="dot">·</span> vigilant against <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on guard against <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="emotions" data-keywords="surprise, shock &amp; wonder বিস্ময় surprise words take at (event) or by (cause). at / by: astonished at / by ★ · amazed at / by · surprised at / by · shocked at / by · startled at / by ★ · stunned at / by ★ · taken aback by ★ at: marvel at · wonder at ★ · horrified at by: baffled by · puzzled by / about ★ · overwhelmed by / with ★ · struck by / with ★ to (effect on someone): wonderful to ★ · strange to ★ · new to ★ · known to ★ · unknown to  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>4.</code> Surprise, Shock &amp; Wonder</span>
+            <div class="tags"><span class="tag tag-num">#4</span><span class="tag tag-bn">বিস্ময়</span><span class="tag tag-count">4 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Surprise words take <strong>at</strong> (event) or <strong>by</strong> (cause).</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>at / by</code></td>
+          <td class="branch-items">astonished at / by <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> amazed at / by <span class="dot">·</span> surprised at / by <span class="dot">·</span> shocked at / by <span class="dot">·</span> startled at / by <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> stunned at / by <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> taken aback by <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>at</code></td>
+          <td class="branch-items">marvel at <span class="dot">·</span> wonder at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> horrified at</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>by</code></td>
+          <td class="branch-items">baffled by <span class="dot">·</span> puzzled by / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> overwhelmed by / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> struck by / with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>to</code> <span class="branch-note">(effect on someone)</span></td>
+          <td class="branch-items">wonderful to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> strange to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> new to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> known to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> unknown to</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="emotions" data-keywords="joy, pride &amp; satisfaction আনন্দ, গর্ব, সন্তুষ্টি satisfaction takes with; pleasure takes in; pride takes of. with: pleased with · satisfied with · contented with · content with ★ · happy with / about ★ · delighted with / at · thrilled with / at ★ · amused at / by / with at: pleased at ★ · rejoice at / over ★ · elated at / by ★ · overjoyed at ★ in: delight in · take delight in ★ · take pleasure in ★ · rejoice in · revel in ★ · bask in (sun / glory) · glory in ★ · take pride in of: proud of · boast of / about · brag about ★ · vain of ★ · glad of / about ★ about: complacent about  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>5.</code> Joy, Pride &amp; Satisfaction</span>
+            <div class="tags"><span class="tag tag-num">#5</span><span class="tag tag-bn">আনন্দ, গর্ব, সন্তুষ্টি</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Satisfaction takes <strong>with</strong>; pleasure takes <strong>in</strong>; pride takes <strong>of</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>with</code></td>
+          <td class="branch-items">pleased with <span class="dot">·</span> satisfied with <span class="dot">·</span> contented with <span class="dot">·</span> content with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> happy with / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> delighted with / at <span class="dot">·</span> thrilled with / at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> amused at / by / with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>at</code></td>
+          <td class="branch-items">pleased at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rejoice at / over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> elated at / by <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> overjoyed at <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>in</code></td>
+          <td class="branch-items">delight in <span class="dot">·</span> take delight in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> take pleasure in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rejoice in <span class="dot">·</span> revel in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> bask in (sun / glory) <span class="dot">·</span> glory in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> take pride in</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>of</code></td>
+          <td class="branch-items">proud of <span class="dot">·</span> boast of / about <span class="dot">·</span> brag about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> vain of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> glad of / about <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>about</code></td>
+          <td class="branch-items">complacent about</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="emotions" data-keywords="disappointment, shame &amp; guilt হতাশা, লজ্জা, অপরাধবোধ disappointment takes at (event) / with, in (person) / of (thing missed); shame takes of. disappointed: disappointed at (event) · with / in (person) · of (the prize you missed) · by ★ upset: upset at / about / over / by ★ · frustrated at / with ★ · discouraged by ★ · despair of · failure of / in ★ shame: ashamed of · shame at (his conduct) · shame on you ★ · embarrassed at / by / about ★ · disgrace to guilt: guilty of · remorse for ★ · repent of ★ · sorry for / about ★ · atone for  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>6.</code> Disappointment, Shame &amp; Guilt</span>
+            <div class="tags"><span class="tag tag-num">#6</span><span class="tag tag-bn">হতাশা, লজ্জা, অপরাধবোধ</span><span class="tag tag-count">4 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Disappointment takes <strong>at</strong> (event) / <strong>with, in</strong> (person) / <strong>of</strong> (thing missed); shame takes <strong>of</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>disappointed</code></td>
+          <td class="branch-items">disappointed <strong>at</strong> (event) <span class="dot">·</span> <strong>with / in</strong> (person) <span class="dot">·</span> <strong>of</strong> (the prize you missed) <span class="dot">·</span> <strong>by</strong> <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>upset</code></td>
+          <td class="branch-items">upset <strong>at / about / over / by</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> frustrated <strong>at / with</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> discouraged <strong>by</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> despair <strong>of</strong> <span class="dot">·</span> failure <strong>of / in</strong> <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>shame</code></td>
+          <td class="branch-items">ashamed <strong>of</strong> <span class="dot">·</span> shame <strong>at</strong> (his conduct) <span class="dot">·</span> shame <strong>on</strong> you <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> embarrassed <strong>at / by / about</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> disgrace <strong>to</strong></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>guilt</code></td>
+          <td class="branch-items">guilty <strong>of</strong> <span class="dot">·</span> remorse <strong>for</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> repent <strong>of</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> sorry <strong>for / about</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> atone <strong>for</strong></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section><section class="section-block" data-cat="desire-interest">
+      <div class="section-title">Interest, Desire &amp; Habit</div>
+      <div class="cards">
+        <details class="card" data-cat="desire-interest" data-keywords="interest, liking &amp; fondness আগ্রহ, পছন্দ, ভালোবাসা interest takes in; liking takes of / for; enthusiasm takes about / on. in: interested in · interest in · take an interest in ★ · delight in of / for: fond of · fondness for · love for ★ · affection for / towards · affectionate to / towards · passion for ★ · taste for ★ · liking for ★ · preference for ★ · inclination for / to · appetite for to: partial to ★ · attached to ★ · devoted to · addicted to about / on: keen on · crazy about · mad about ★ · enthusiastic about ★ · fanatical about ★ · wild about ★ with / for: popular with (people) / for (reason) · favourite with ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>7.</code> Interest, Liking &amp; Fondness</span>
+            <div class="tags"><span class="tag tag-num">#7</span><span class="tag tag-bn">আগ্রহ, পছন্দ, ভালোবাসা</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Interest takes <strong>in</strong>; liking takes <strong>of / for</strong>; enthusiasm takes <strong>about / on</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>in</code></td>
+          <td class="branch-items">interested in <span class="dot">·</span> interest in <span class="dot">·</span> take an interest in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> delight in</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>of / for</code></td>
+          <td class="branch-items">fond of <span class="dot">·</span> fondness for <span class="dot">·</span> love for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> affection for / towards <span class="dot">·</span> affectionate to / towards <span class="dot">·</span> passion for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> taste for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> liking for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> preference for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> inclination for / to <span class="dot">·</span> appetite for</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>to</code></td>
+          <td class="branch-items">partial to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> attached to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> devoted to <span class="dot">·</span> addicted to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>about / on</code></td>
+          <td class="branch-items">keen on <span class="dot">·</span> crazy about <span class="dot">·</span> mad about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> enthusiastic about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fanatical about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> wild about <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>with / for</code></td>
+          <td class="branch-items">popular with (people) / for (reason) <span class="dot">·</span> favourite with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="desire-interest" data-keywords="desire, ambition &amp; determination ইচ্ছা, উচ্চাকাঙ্ক্ষা, সংকল্প desire takes for / of; ambition takes for / of; determination takes on / upon. desire: desire for / of · desirous of · crave for / after · long for ★ · yearn for · hunger for ★ · thirst for / after ★ · wish for ★ · hope for ★ · hopeful of · eager for · appetite for · expect from / of ★ ambition: ambition for / of · ambitious of / for · aspire to / after · aspiration for / after · aspirant to · attain to · zeal for · zealous for · earnest in determination: determined on · resolved on / upon · decide on / upon · decide against · bent on / upon · intent on / upon · set on ★ · insist on / upon · concentrate on sticking to: stick to · adhere to · cling to · hold on to ★ · abide by · keep to ★ · persist in ★ · persevere in / with ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>8.</code> Desire, Ambition &amp; Determination</span>
+            <div class="tags"><span class="tag tag-num">#8</span><span class="tag tag-bn">ইচ্ছা, উচ্চাকাঙ্ক্ষা, সংকল্প</span><span class="tag tag-count">4 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Desire takes <strong>for / of</strong>; ambition takes <strong>for / of</strong>; determination takes <strong>on / upon</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>desire</code></td>
+          <td class="branch-items">desire for / of <span class="dot">·</span> desirous of <span class="dot">·</span> crave for / after <span class="dot">·</span> long for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> yearn for <span class="dot">·</span> hunger for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> thirst for / after <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> wish for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> hope for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> hopeful of <span class="dot">·</span> eager for <span class="dot">·</span> appetite for <span class="dot">·</span> expect from / of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>ambition</code></td>
+          <td class="branch-items">ambition for / of <span class="dot">·</span> ambitious of / for <span class="dot">·</span> aspire to / after <span class="dot">·</span> aspiration for / after <span class="dot">·</span> aspirant to <span class="dot">·</span> attain to <span class="dot">·</span> zeal for <span class="dot">·</span> zealous for <span class="dot">·</span> earnest in</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>determination</code></td>
+          <td class="branch-items">determined on <span class="dot">·</span> resolved on / upon <span class="dot">·</span> decide on / upon <span class="dot">·</span> decide against <span class="dot">·</span> bent on / upon <span class="dot">·</span> intent on / upon <span class="dot">·</span> set on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> insist on / upon <span class="dot">·</span> concentrate on</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>sticking to</code></td>
+          <td class="branch-items">stick to <span class="dot">·</span> adhere to <span class="dot">·</span> cling to <span class="dot">·</span> hold on to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> abide by <span class="dot">·</span> keep to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> persist in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> persevere in / with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="desire-interest" data-keywords="susceptibility, habit &amp; illness প্রবণতা, অভ্যাস, রোগ tendency and exposure take to; illness takes from / with / of. tendency: susceptible to · prone to · liable to · subject to · vulnerable to · exposed to · open to ★ · inclined to · apt to ★ · given to ★ · sensitive to habit: accustomed to · used to ★ · addicted to · addiction to · adapt to · adapted to ★ · acclimatize to · inured to ★ · resigned to ★ no feeling: indifferent to · insensible to · insensitive to ★ · callous to · blind to · deaf to ★ · impervious to ★ · immune to / from ★ · resistant to ★ · proof against ★ sinking: lapse into · slide into · sink into ★ · fall into · run into (debt) · burst into (tears) · burst out (laughing) · convulsed with (laughter) illness: suffer from · afflicted with · affected with · infected with · attacked by / with · complain of (headache) ★ · die of (disease) / from (cause) / by (suicide, sword) · recover from · cured of (patient) / cure for (disease) · confined to (bed) / in (prison) · infested with  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>14.</code> Susceptibility, Habit &amp; Illness</span>
+            <div class="tags"><span class="tag tag-num">#14</span><span class="tag tag-bn">প্রবণতা, অভ্যাস, রোগ</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Tendency and exposure take <strong>to</strong>; illness takes <strong>from / with / of</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>tendency</code></td>
+          <td class="branch-items">susceptible to <span class="dot">·</span> prone to <span class="dot">·</span> liable to <span class="dot">·</span> subject to <span class="dot">·</span> vulnerable to <span class="dot">·</span> exposed to <span class="dot">·</span> open to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> inclined to <span class="dot">·</span> apt to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> given to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> sensitive to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>habit</code></td>
+          <td class="branch-items">accustomed to <span class="dot">·</span> used to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> addicted to <span class="dot">·</span> addiction to <span class="dot">·</span> adapt to <span class="dot">·</span> adapted to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> acclimatize to <span class="dot">·</span> inured to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> resigned to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>no feeling</code></td>
+          <td class="branch-items">indifferent to <span class="dot">·</span> insensible to <span class="dot">·</span> insensitive to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> callous to <span class="dot">·</span> blind to <span class="dot">·</span> deaf to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> impervious to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> immune to / from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> resistant to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> proof against <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>sinking</code></td>
+          <td class="branch-items">lapse into <span class="dot">·</span> slide into <span class="dot">·</span> sink into <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fall into <span class="dot">·</span> run into (debt) <span class="dot">·</span> burst into (tears) <span class="dot">·</span> burst out (laughing) <span class="dot">·</span> convulsed with (laughter)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>illness</code></td>
+          <td class="branch-items">suffer from <span class="dot">·</span> afflicted with <span class="dot">·</span> affected with <span class="dot">·</span> infected with <span class="dot">·</span> attacked by / with <span class="dot">·</span> complain of (headache) <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> die of (disease) / from (cause) / by (suicide, sword) <span class="dot">·</span> recover from <span class="dot">·</span> cured of (patient) / cure for (disease) <span class="dot">·</span> confined to (bed) / in (prison) <span class="dot">·</span> infested with</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section><section class="section-block" data-cat="agreement-conflict">
+      <div class="section-title">Agreement &amp; Conflict</div>
+      <div class="cards">
+        <details class="card" data-cat="agreement-conflict" data-keywords="agreement, consent &amp; compliance সম্মতি, মান্য করা person or rule → with; proposal → to; matter or date → on. with (person / rule): agree with (person) · concur with · comply with · coincide with (opinion) · conform with / to · consistent with · compatible with ★ · correspond with / to · in accordance with ★ · in harmony with ★ · in keeping with ★ · tally with ★ · co-operate with · collaborate with · align with · compromise with (person) on (issue) to (proposal / request): agree to · consent to · assent to · accede to · agreeable to · acceptable to · amenable to · congenial to · attuned to · subscribe to ★ · submit to · yield to ★ · defer to · give in to ★ on: agree on (matter / date) · settle on ★ in: acquiesce in / to ★ of: approve of · disapprove of ★ by: abide by (rule) · abide with (stay with) for / with: in favour of · vote for · side with ★ · in line with ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>9.</code> Agreement, Consent &amp; Compliance</span>
+            <div class="tags"><span class="tag tag-num">#9</span><span class="tag tag-bn">সম্মতি, মান্য করা</span><span class="tag tag-count">7 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Person or rule → <strong>with</strong>; proposal → <strong>to</strong>; matter or date → <strong>on</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>with</code> <span class="branch-note">(person / rule)</span></td>
+          <td class="branch-items">agree with (person) <span class="dot">·</span> concur with <span class="dot">·</span> comply with <span class="dot">·</span> coincide with (opinion) <span class="dot">·</span> conform with / to <span class="dot">·</span> consistent with <span class="dot">·</span> compatible with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> correspond with / to <span class="dot">·</span> in accordance with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in harmony with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in keeping with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> tally with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> co-operate with <span class="dot">·</span> collaborate with <span class="dot">·</span> align with <span class="dot">·</span> compromise with (person) on (issue)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>to</code> <span class="branch-note">(proposal / request)</span></td>
+          <td class="branch-items">agree to <span class="dot">·</span> consent to <span class="dot">·</span> assent to <span class="dot">·</span> accede to <span class="dot">·</span> agreeable to <span class="dot">·</span> acceptable to <span class="dot">·</span> amenable to <span class="dot">·</span> congenial to <span class="dot">·</span> attuned to <span class="dot">·</span> subscribe to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> submit to <span class="dot">·</span> yield to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> defer to <span class="dot">·</span> give in to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>on</code></td>
+          <td class="branch-items">agree on (matter / date) <span class="dot">·</span> settle on <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>in</code></td>
+          <td class="branch-items">acquiesce in / to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>of</code></td>
+          <td class="branch-items">approve of <span class="dot">·</span> disapprove of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>by</code></td>
+          <td class="branch-items">abide by (rule) <span class="dot">·</span> abide with (stay with)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>for / with</code></td>
+          <td class="branch-items">in favour of <span class="dot">·</span> vote for <span class="dot">·</span> side with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in line with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="agreement-conflict" data-keywords="disagreement, difference &amp; dispute মতভেদ, পার্থক্য, বিতর্ক things differ from; people differ with each other on opinion; fights run with a person and against a cause. disagree: disagree with (person) on / about · differ with (person) · differ in (respect) · dispute with / about / on / over · argue with (person) about / over · argue for / against (a cause) · quarrel with (person) about / over ★ · clash with ★ · conflict with ★ struggle: contend with · compete with (person) for (prize) · struggle with / against ★ · fight against / for ★ · rebel against ★ · conspire with (partner) / against (target) · inveigh against difference: differ from (thing) · different from · distinct from ★ · dissimilar to · contrary to · opposite to ★ · at odds with ★ · difference between · distinguish between / from · discriminate between / from · discrimination against ★ contrast: contrast with (shown against) / contrast to ★ · alien to · foreign to · strange to ★ dividing: divide into (parts) · divide between (two) / among (many) · share between / among ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>10.</code> Disagreement, Difference &amp; Dispute</span>
+            <div class="tags"><span class="tag tag-num">#10</span><span class="tag tag-bn">মতভেদ, পার্থক্য, বিতর্ক</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Things differ <strong>from</strong>; people differ <strong>with</strong> each other on opinion; fights run <strong>with</strong> a person and <strong>against</strong> a cause.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>disagree</code></td>
+          <td class="branch-items">disagree with (person) on / about <span class="dot">·</span> differ with (person) <span class="dot">·</span> differ in (respect) <span class="dot">·</span> dispute with / about / on / over <span class="dot">·</span> argue with (person) about / over <span class="dot">·</span> argue for / against (a cause) <span class="dot">·</span> quarrel with (person) about / over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> clash with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conflict with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>struggle</code></td>
+          <td class="branch-items">contend with <span class="dot">·</span> compete with (person) for (prize) <span class="dot">·</span> struggle with / against <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fight against / for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rebel against <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conspire with (partner) / against (target) <span class="dot">·</span> inveigh against</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>difference</code></td>
+          <td class="branch-items">differ from (thing) <span class="dot">·</span> different from <span class="dot">·</span> distinct from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> dissimilar to <span class="dot">·</span> contrary to <span class="dot">·</span> opposite to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at odds with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> difference between <span class="dot">·</span> distinguish between / from <span class="dot">·</span> discriminate between / from <span class="dot">·</span> discrimination against <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>contrast</code></td>
+          <td class="branch-items">contrast with (shown against) / contrast to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> alien to <span class="dot">·</span> foreign to <span class="dot">·</span> strange to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>dividing</code></td>
+          <td class="branch-items">divide into (parts) <span class="dot">·</span> divide between (two) / among (many) <span class="dot">·</span> share between / among <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section><section class="section-block" data-cat="relation-comparison">
+      <div class="section-title">Similarity, Relation &amp; Rank</div>
+      <div class="cards">
+        <details class="card" data-cat="relation-comparison" data-keywords="skill &amp; ability দক্ষতা, যোগ্যতা skill takes at / in; fitness for a job takes for; capacity takes of. at: good at · bad at ★ · poor at ★ · excel at ★ (also excel in) · adept at ★ · skilled at ★ / in ★ · clever at ★ · brilliant at ★ · quick at ★ · expert at / in · dull at (weak) in: proficient in ★ · exemplary in ★ · versed in ★ / well-versed in ★ · accomplished in · experienced in · eminent in · specialize in · deficient in · weak in ★ on: authority on (a subject) of: capable of · incapable of ★ for: fit for · suitable for ★ · apt for ★ · competent for / in ★ · qualified for · eligible for · disqualified for · destined for · meant for ★ · designed for ★ · talent for ★ · aptitude for · flair for ★ · capacity for to: equal to (the task) · up to ★ · adequate to / for · appropriate to  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>1.</code> Skill &amp; Ability</span>
+            <div class="tags"><span class="tag tag-num">#1</span><span class="tag tag-bn">দক্ষতা, যোগ্যতা</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Skill takes <strong>at / in</strong>; fitness for a job takes <strong>for</strong>; capacity takes <strong>of</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>at</code></td>
+          <td class="branch-items">good at <span class="dot">·</span> bad at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> poor at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> excel at <span class="star" title="Extra not in lecture list">★</span> (also excel <strong>in</strong>) <span class="dot">·</span> adept at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> skilled at <span class="star" title="Extra not in lecture list">★</span> / in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> clever at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> brilliant at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> quick at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> expert at / in <span class="dot">·</span> dull at (weak)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>in</code></td>
+          <td class="branch-items">proficient in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> exemplary in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> versed in <span class="star" title="Extra not in lecture list">★</span> / well-versed in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> accomplished in <span class="dot">·</span> experienced in <span class="dot">·</span> eminent in <span class="dot">·</span> specialize in <span class="dot">·</span> deficient in <span class="dot">·</span> weak in <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>on</code></td>
+          <td class="branch-items">authority on (a subject)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>of</code></td>
+          <td class="branch-items">capable of <span class="dot">·</span> incapable of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>for</code></td>
+          <td class="branch-items">fit for <span class="dot">·</span> suitable for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> apt for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> competent for / in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> qualified for <span class="dot">·</span> eligible for <span class="dot">·</span> disqualified for <span class="dot">·</span> destined for <span class="dot">·</span> meant for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> designed for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> talent for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> aptitude for <span class="dot">·</span> flair for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> capacity for</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>to</code></td>
+          <td class="branch-items">equal to (the task) <span class="dot">·</span> up to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> adequate to / for <span class="dot">·</span> appropriate to</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="relation-comparison" data-keywords="similarity, comparison &amp; rank সাদৃশ্য, তুলনা, মর্যাদা similarity takes to / with; rank adjectives of latin origin (superior, inferior, senior, junior) take to, never than. similar: similar to ★ · akin to · analogous to ★ · analogy between · affinity between / with · identical with / to ★ · equal to / in / with · equivalent to ★ · parallel to / with ★ · comparable to / with ★ · common to · in common with ★ · contemporary of / with typical: characteristic of · typical of ★ · peculiar to ★ · natural to ★ compare: compare with (same kind, to examine) · compare to (different kind, figurative: life to a flower) rank: superior to · inferior to · senior to ★ · junior to · subordinate to ★ · second to ★ · prefer x to y · preferable to ★ substitute: alternative to · alternate with · substitute for ★ · instead of · in place of ★ · in lieu of · replace by / with ★ mix-up: confuse x with y · mistake x for y ★ · take x for y  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>11.</code> Similarity, Comparison &amp; Rank</span>
+            <div class="tags"><span class="tag tag-num">#11</span><span class="tag tag-bn">সাদৃশ্য, তুলনা, মর্যাদা</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Similarity takes <strong>to / with</strong>; rank adjectives of Latin origin (superior, inferior, senior, junior) take <strong>to</strong>, never <i>than</i>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>similar</code></td>
+          <td class="branch-items">similar to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> akin to <span class="dot">·</span> analogous to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> analogy between <span class="dot">·</span> affinity between / with <span class="dot">·</span> identical with / to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> equal to / in / with <span class="dot">·</span> equivalent to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> parallel to / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> comparable to / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> common to <span class="dot">·</span> in common with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> contemporary of / with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>typical</code></td>
+          <td class="branch-items">characteristic of <span class="dot">·</span> typical of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> peculiar to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> natural to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>compare</code></td>
+          <td class="branch-items">compare <strong>with</strong> (same kind, to examine) <span class="dot">·</span> compare <strong>to</strong> (different kind, figurative: life to a flower)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>rank</code></td>
+          <td class="branch-items">superior to <span class="dot">·</span> inferior to <span class="dot">·</span> senior to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> junior to <span class="dot">·</span> subordinate to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> second to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> prefer X <strong>to</strong> Y <span class="dot">·</span> preferable to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>substitute</code></td>
+          <td class="branch-items">alternative to <span class="dot">·</span> alternate with <span class="dot">·</span> substitute for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> instead of <span class="dot">·</span> in place of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in lieu of <span class="dot">·</span> replace by / with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>mix-up</code></td>
+          <td class="branch-items">confuse X with Y <span class="dot">·</span> mistake X for Y <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> take X for Y</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="relation-comparison" data-keywords="relation, belonging &amp; nearness সম্পর্ক, অধিকারভুক্তি, নৈকট্য connection takes with / to; belonging takes to; nearness takes to. relation: related to / by (marriage) · relation between / with / to ★ · connected with / to · connection with / between · associated with (group) / in (plot) · concerned with / in · affiliated with ★ · linked to / with ★ · relevant to · pertinent to ★ · irrelevant to ★ · bearing on ★ alliance: alliance with · allied with · accompanied by · together with ★ · along with ★ belong: belong to · member of ★ · part of ★ · heir to · successor to ★ · title to ★ near: close to · near to ★ · adjacent to · contiguous to · next to ★ · opposite to ★ · border on · verge on ★ · within reach of ★ familiar: familiar with (person knows it) / familiar to (it is known to person) · acquainted with · intimate with ★ · friendly with / to ★ · conversant with ★ · in touch with ★ · contact with attach: add to · attach to · affix to / on · annex to · fix to · append to ★ · join to ★ · tie to ★ · stick to ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>12.</code> Relation, Belonging &amp; Nearness</span>
+            <div class="tags"><span class="tag tag-num">#12</span><span class="tag tag-bn">সম্পর্ক, অধিকারভুক্তি, নৈকট্য</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Connection takes <strong>with / to</strong>; belonging takes <strong>to</strong>; nearness takes <strong>to</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>relation</code></td>
+          <td class="branch-items">related to / by (marriage) <span class="dot">·</span> relation between / with / to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> connected with / to <span class="dot">·</span> connection with / between <span class="dot">·</span> associated with (group) / in (plot) <span class="dot">·</span> concerned with / in <span class="dot">·</span> affiliated with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> linked to / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> relevant to <span class="dot">·</span> pertinent to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> irrelevant to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> bearing on <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>alliance</code></td>
+          <td class="branch-items">alliance with <span class="dot">·</span> allied with <span class="dot">·</span> accompanied by <span class="dot">·</span> together with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> along with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>belong</code></td>
+          <td class="branch-items">belong to <span class="dot">·</span> member of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> part of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> heir to <span class="dot">·</span> successor to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> title to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>near</code></td>
+          <td class="branch-items">close to <span class="dot">·</span> near to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> adjacent to <span class="dot">·</span> contiguous to <span class="dot">·</span> next to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> opposite to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> border on <span class="dot">·</span> verge on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> within reach of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>familiar</code></td>
+          <td class="branch-items">familiar with (person knows it) / familiar to (it is known to person) <span class="dot">·</span> acquainted with <span class="dot">·</span> intimate with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> friendly with / to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conversant with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in touch with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> contact with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>attach</code></td>
+          <td class="branch-items">add to <span class="dot">·</span> attach to <span class="dot">·</span> affix to / on <span class="dot">·</span> annex to <span class="dot">·</span> fix to <span class="dot">·</span> append to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> join to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> tie to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> stick to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="relation-comparison" data-keywords="dependence, trust, belief &amp; certainty নির্ভরতা, বিশ্বাস, নিশ্চয়তা dependence takes on / upon; faith takes in; certainty takes of / about. depend: depend on / upon · dependent on · rely on / upon · reliant on · count on / upon ★ · lean on ★ · bank on ★ · hinge on / upon · contingent on ★ · independent of ★ · live on (income / food) · feed on · subsist on ★ · thrive on ★ trust: believe in · faith in · trust in ★ · confidence in · confide in (trust) · confide to (tell a secret) · credence to · keep faith with ★ / break faith with certainty: certain of / about · sure of / about ★ · confident of / about / in · convinced of · convince of · assure of · assured of ★ · positive about ★ · persuade of ★ doubt: doubt about / of · doubtful of / about · suspicious of · sceptical of / about ★ · unsure of / about ★ · uncertain of / about ★ witness: testify to · certify to · witness to · bear witness to ★ · vouch for ★ · attest to ★ · count for (matter)  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>13.</code> Dependence, Trust, Belief &amp; Certainty</span>
+            <div class="tags"><span class="tag tag-num">#13</span><span class="tag tag-bn">নির্ভরতা, বিশ্বাস, নিশ্চয়তা</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Dependence takes <strong>on / upon</strong>; faith takes <strong>in</strong>; certainty takes <strong>of / about</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>depend</code></td>
+          <td class="branch-items">depend on / upon <span class="dot">·</span> dependent on <span class="dot">·</span> rely on / upon <span class="dot">·</span> reliant on <span class="dot">·</span> count on / upon <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> lean on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> bank on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> hinge on / upon <span class="dot">·</span> contingent on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> independent of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> live on (income / food) <span class="dot">·</span> feed on <span class="dot">·</span> subsist on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> thrive on <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>trust</code></td>
+          <td class="branch-items">believe in <span class="dot">·</span> faith in <span class="dot">·</span> trust in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> confidence in <span class="dot">·</span> confide in (trust) <span class="dot">·</span> confide to (tell a secret) <span class="dot">·</span> credence to <span class="dot">·</span> keep faith with <span class="star" title="Extra not in lecture list">★</span> / break faith with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>certainty</code></td>
+          <td class="branch-items">certain of / about <span class="dot">·</span> sure of / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> confident of / about / in <span class="dot">·</span> convinced of <span class="dot">·</span> convince of <span class="dot">·</span> assure of <span class="dot">·</span> assured of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> positive about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> persuade of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>doubt</code></td>
+          <td class="branch-items">doubt about / of <span class="dot">·</span> doubtful of / about <span class="dot">·</span> suspicious of <span class="dot">·</span> sceptical of / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> unsure of / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> uncertain of / about <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>witness</code></td>
+          <td class="branch-items">testify to <span class="dot">·</span> certify to <span class="dot">·</span> witness to <span class="dot">·</span> bear witness to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> vouch for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> attest to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> count for (matter)</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section><section class="section-block" data-cat="cause-effect">
+      <div class="section-title">Cause, Benefit &amp; Action</div>
+      <div class="cards">
+        <details class="card" data-cat="cause-effect" data-keywords="benefit, harm &amp; effect উপকার, ক্ষতি, প্রভাব helpful and harmful adjectives all take to; remedies take for. benefit: beneficial to · advantageous to · helpful to ★ · useful to / for ★ · valuable to ★ · essential to / for · vital to ★ · necessary for ★ · conducive to · instrumental in ★ · favourable for / to · good for · available to harm: adverse to · detrimental to · harmful to ★ · injurious to ★ · damaging to ★ · prejudicial to ★ · fatal to · destructive of / to · hostile to · inimical to · damage to · harm to ★ · danger to ★ · threat to ★ obstacle: obstacle to · bar to · hindrance to ★ · barrier to ★ effect: effect on · impact on ★ · influence on / over / upon remedy: antidote to / for / against · remedy for · cure for · medicine for ★ · solution to / for ★ use: avail of (oneself) · take advantage of · make use of ★ · benefit from ★ · profit by / from ★ · gain from ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>15.</code> Benefit, Harm &amp; Effect</span>
+            <div class="tags"><span class="tag tag-num">#15</span><span class="tag tag-bn">উপকার, ক্ষতি, প্রভাব</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Helpful and harmful adjectives all take <strong>to</strong>; remedies take <strong>for</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>benefit</code></td>
+          <td class="branch-items">beneficial to <span class="dot">·</span> advantageous to <span class="dot">·</span> helpful to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> useful to / for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> valuable to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> essential to / for <span class="dot">·</span> vital to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> necessary for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conducive to <span class="dot">·</span> instrumental in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> favourable for / to <span class="dot">·</span> good for <span class="dot">·</span> available to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>harm</code></td>
+          <td class="branch-items">adverse to <span class="dot">·</span> detrimental to <span class="dot">·</span> harmful to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> injurious to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> damaging to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> prejudicial to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fatal to <span class="dot">·</span> destructive of / to <span class="dot">·</span> hostile to <span class="dot">·</span> inimical to <span class="dot">·</span> damage to <span class="dot">·</span> harm to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> danger to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> threat to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>obstacle</code></td>
+          <td class="branch-items">obstacle to <span class="dot">·</span> bar to <span class="dot">·</span> hindrance to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> barrier to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>effect</code></td>
+          <td class="branch-items">effect on <span class="dot">·</span> impact on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> influence on / over / upon</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>remedy</code></td>
+          <td class="branch-items">antidote to / for / against <span class="dot">·</span> remedy for <span class="dot">·</span> cure for <span class="dot">·</span> medicine for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> solution to / for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>use</code></td>
+          <td class="branch-items">avail of (oneself) <span class="dot">·</span> take advantage of <span class="dot">·</span> make use of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> benefit from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> profit by / from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> gain from <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="cause-effect" data-keywords="cause, reason, result &amp; source কারণ, ফলাফল, উৎস cause → effect uses of / for / to; result in the effect, result from the cause. because: due to · owing to ★ · thanks to · because of ★ · on account of ★ · by reason of ★ · as a result of ★ · in consequence of ★ · for want of ★ noun: cause of (effect) · cause for (reason: no cause for anxiety) · reason for ★ · motive for · pretext for · excuse for · ground for ★ effect: result in (effect) · result from (cause) · lead to ★ · contribute to · give rise to ★ · culminate in · end in · amount to · conclusion of (meeting) / to (story) / from (incident) origin: arise from ★ · stem from ★ · spring from ★ · originate from / in ★ · derive from · descend from · descendant of · born of assign: account for · owe to ★ · attribute to · ascribe to · impute to answer: key to ★ · clue to · solution to ★ · answer to · explanation for ★ basis: based on · founded on ★ · rest on / upon ★ source: borrow from · buy from (shop) / of (person) · obtain from · receive from ★ · learn from ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>16.</code> Cause, Reason, Result &amp; Source</span>
+            <div class="tags"><span class="tag tag-num">#16</span><span class="tag tag-bn">কারণ, ফলাফল, উৎস</span><span class="tag tag-count">8 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Cause → effect uses <strong>of / for / to</strong>; result <strong>in</strong> the effect, result <strong>from</strong> the cause.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>because</code></td>
+          <td class="branch-items">due to <span class="dot">·</span> owing to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> thanks to <span class="dot">·</span> because of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on account of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by reason of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> as a result of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in consequence of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> for want of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>noun</code></td>
+          <td class="branch-items">cause of (effect) <span class="dot">·</span> cause for (reason: no cause for anxiety) <span class="dot">·</span> reason for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> motive for <span class="dot">·</span> pretext for <span class="dot">·</span> excuse for <span class="dot">·</span> ground for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>effect</code></td>
+          <td class="branch-items">result in (effect) <span class="dot">·</span> result from (cause) <span class="dot">·</span> lead to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> contribute to <span class="dot">·</span> give rise to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> culminate in <span class="dot">·</span> end in <span class="dot">·</span> amount to <span class="dot">·</span> conclusion of (meeting) / to (story) / from (incident)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>origin</code></td>
+          <td class="branch-items">arise from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> stem from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> spring from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> originate from / in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> derive from <span class="dot">·</span> descend from <span class="dot">·</span> descendant of <span class="dot">·</span> born of</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>assign</code></td>
+          <td class="branch-items">account for <span class="dot">·</span> owe to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> attribute to <span class="dot">·</span> ascribe to <span class="dot">·</span> impute to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>answer</code></td>
+          <td class="branch-items">key to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> clue to <span class="dot">·</span> solution to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> answer to <span class="dot">·</span> explanation for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>basis</code></td>
+          <td class="branch-items">based on <span class="dot">·</span> founded on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rest on / upon <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>source</code></td>
+          <td class="branch-items">borrow from <span class="dot">·</span> buy from (shop) / of (person) <span class="dot">·</span> obtain from <span class="dot">·</span> receive from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> learn from <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="cause-effect" data-keywords="giving, providing, authority &amp; rights দেওয়া, ক্ষমতা, অধিকার the receiver takes to / on; the thing supplied takes with. give to: give to ★ · deliver to · present to / with · allot to · allocate to · assign to · accord to · bestow on / upon · confer on / upon ★ · award to ★ · grant to ★ · donate to ★ · contribute to · distribute among ★ · bequeath to · credit to · commend to · impart to ★ · lend to ★ · delegate to · entrust to / with ★ · dedicate to · devote to provide with: provide with · provide for (a person) ★ · supply with / to · furnish with · equip with ★ · endow with · accommodate with (a loan) · enrich with ★ · burden with · charge with (a task) authority: authority on (expert in) · authority over (power over people) · authority for (justification) · authority to (permission) · control of / over · jurisdiction over · influence over · power over ★ · command over ★ · sway over ★ · rule over ★ · preside over rights: right to · claim to (thing) / on / upon / against (person) · title to ★ · access to · accessible to · entitled to ★ · eligible for · demand for · need for ★ · opportunity for / to ★ worth: deserving of · worthy of  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>21.</code> Giving, Providing, Authority &amp; Rights</span>
+            <div class="tags"><span class="tag tag-num">#21</span><span class="tag tag-bn">দেওয়া, ক্ষমতা, অধিকার</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">The receiver takes <strong>to / on</strong>; the thing supplied takes <strong>with</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>give to</code></td>
+          <td class="branch-items">give to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> deliver to <span class="dot">·</span> present to / with <span class="dot">·</span> allot to <span class="dot">·</span> allocate to <span class="dot">·</span> assign to <span class="dot">·</span> accord to <span class="dot">·</span> bestow on / upon <span class="dot">·</span> confer on / upon <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> award to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> grant to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> donate to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> contribute to <span class="dot">·</span> distribute among <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> bequeath to <span class="dot">·</span> credit to <span class="dot">·</span> commend to <span class="dot">·</span> impart to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> lend to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> delegate to <span class="dot">·</span> entrust to / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> dedicate to <span class="dot">·</span> devote to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>provide with</code></td>
+          <td class="branch-items">provide with <span class="dot">·</span> provide for (a person) <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> supply with / to <span class="dot">·</span> furnish with <span class="dot">·</span> equip with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> endow with <span class="dot">·</span> accommodate with (a loan) <span class="dot">·</span> enrich with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> burden with <span class="dot">·</span> charge with (a task)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>authority</code></td>
+          <td class="branch-items">authority on (expert in) <span class="dot">·</span> authority over (power over people) <span class="dot">·</span> authority for (justification) <span class="dot">·</span> authority to (permission) <span class="dot">·</span> control of / over <span class="dot">·</span> jurisdiction over <span class="dot">·</span> influence over <span class="dot">·</span> power over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> command over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> sway over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rule over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> preside over</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>rights</code></td>
+          <td class="branch-items">right to <span class="dot">·</span> claim to (thing) / on / upon / against (person) <span class="dot">·</span> title to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> access to <span class="dot">·</span> accessible to <span class="dot">·</span> entitled to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> eligible for <span class="dot">·</span> demand for <span class="dot">·</span> need for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> opportunity for / to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>worth</code></td>
+          <td class="branch-items">deserving of <span class="dot">·</span> worthy of</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="cause-effect" data-keywords="fullness, lack &amp; freedom from পূর্ণতা, অভাব, মুক্তি fullness takes of / with; lack and freedom take of / from. full: full of · filled with · covered with ★ · loaded with ★ · packed with ★ · crowded with ★ · replete with ★ · studded with · beset with · infested with · decorated with ★ · surrounded by / with · lit with / by · blessed with · endowed with · furnished with abound: place abounds with fish · fish abounds in the place · rich in wrapped: enveloped in · wrapped in · wrapped up in ★ · shrouded in ★ · clad in ★ · clothed in (dress) / with (glory) lacking: lacking in · wanting in ★ · in want of · deficient in · short of · devoid of · bare of · bereft of · void of ★ · empty of ★ · destitute of ★ free: free from (cares) · free of (cost) · clear of · rid of ★ · cured of · innocent of ★ deprive: deprive of · rob of ★ · strip of ★ · relieve of / from ★ made of: consist of (parts) · consist in (lies in) · composed of · comprise (no preposition) · made of (material) / from (changed) / out of ★ · made up of  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>22.</code> Fullness, Lack &amp; Freedom from</span>
+            <div class="tags"><span class="tag tag-num">#22</span><span class="tag tag-bn">পূর্ণতা, অভাব, মুক্তি</span><span class="tag tag-count">7 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Fullness takes <strong>of / with</strong>; lack and freedom take <strong>of / from</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>full</code></td>
+          <td class="branch-items">full of <span class="dot">·</span> filled with <span class="dot">·</span> covered with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> loaded with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> packed with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> crowded with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> replete with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> studded with <span class="dot">·</span> beset with <span class="dot">·</span> infested with <span class="dot">·</span> decorated with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> surrounded by / with <span class="dot">·</span> lit with / by <span class="dot">·</span> blessed with <span class="dot">·</span> endowed with <span class="dot">·</span> furnished with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>abound</code></td>
+          <td class="branch-items">place abounds <strong>with</strong> fish <span class="dot">·</span> fish abounds <strong>in</strong> the place <span class="dot">·</span> rich in</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>wrapped</code></td>
+          <td class="branch-items">enveloped in <span class="dot">·</span> wrapped in <span class="dot">·</span> wrapped up in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> shrouded in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> clad in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> clothed in (dress) / with (glory)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>lacking</code></td>
+          <td class="branch-items">lacking in <span class="dot">·</span> wanting in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in want of <span class="dot">·</span> deficient in <span class="dot">·</span> short of <span class="dot">·</span> devoid of <span class="dot">·</span> bare of <span class="dot">·</span> bereft of <span class="dot">·</span> void of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> empty of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> destitute of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>free</code></td>
+          <td class="branch-items">free from (cares) <span class="dot">·</span> free of (cost) <span class="dot">·</span> clear of <span class="dot">·</span> rid of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> cured of <span class="dot">·</span> innocent of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>deprive</code></td>
+          <td class="branch-items">deprive of <span class="dot">·</span> rob of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> strip of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> relieve of / from <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>made of</code></td>
+          <td class="branch-items">consist of (parts) <span class="dot">·</span> consist in (lies in) <span class="dot">·</span> composed of <span class="dot">·</span> comprise (no preposition) <span class="dot">·</span> made of (material) / from (changed) / out of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> made up of</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="cause-effect" data-keywords="prevention, separation &amp; protection বাধা, বিচ্ছেদ, সুরক্ষা stopping and leaving take from; guarding takes from / against. prevent: prevent from · prohibit from · forbid to ★ · debar from · bar from ★ · ban from (entering) / ban on (the play) · deter from · discourage from · dissuade from ★ · restrain from ★ · keep from ★ · stop from ★ · hinder from ★ hold back: abstain from · refrain from ★ · desist from ★ leave out: exclude from · exempt from · delete from · remove from ★ · omit from ★ · exclusive of / inclusive of · except for · apart from ★ · save for ★ · other than ★ leave / part: part from (person) / part with (thing) · separate from ★ · detach from · divorce from ★ · secede from ★ · withdraw from ★ · retire from · resign from ★ · absent from ★ · depart from ★ · deviate from · deviation from · divert from · distract from escape: escape from · flee from ★ · emerge from · exile from · alight from · get off ★ · conceal from · hide from ★ protect: protect from / against ★ · defend from / against · guard against · safeguard against ★ · shield from ★ · shelter from ★ · save from ★ · rescue from ★ · secure from / against ★ get rid of: dispose of · get rid of · do away with · dispense with · part with · cut down on · cut out ★ recover: recover from · get over · come round · get through (an exam)  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>23.</code> Prevention, Separation &amp; Protection</span>
+            <div class="tags"><span class="tag tag-num">#23</span><span class="tag tag-bn">বাধা, বিচ্ছেদ, সুরক্ষা</span><span class="tag tag-count">8 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Stopping and leaving take <strong>from</strong>; guarding takes <strong>from / against</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>prevent</code></td>
+          <td class="branch-items">prevent from <span class="dot">·</span> prohibit from <span class="dot">·</span> forbid to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> debar from <span class="dot">·</span> bar from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> ban from (entering) / ban on (the play) <span class="dot">·</span> deter from <span class="dot">·</span> discourage from <span class="dot">·</span> dissuade from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> restrain from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> keep from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> stop from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> hinder from <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>hold back</code></td>
+          <td class="branch-items">abstain from <span class="dot">·</span> refrain from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> desist from <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>leave out</code></td>
+          <td class="branch-items">exclude from <span class="dot">·</span> exempt from <span class="dot">·</span> delete from <span class="dot">·</span> remove from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> omit from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> exclusive of / inclusive of <span class="dot">·</span> except for <span class="dot">·</span> apart from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> save for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> other than <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>leave / part</code></td>
+          <td class="branch-items">part from (person) / part with (thing) <span class="dot">·</span> separate from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> detach from <span class="dot">·</span> divorce from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> secede from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> withdraw from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> retire from <span class="dot">·</span> resign from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> absent from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> depart from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> deviate from <span class="dot">·</span> deviation from <span class="dot">·</span> divert from <span class="dot">·</span> distract from</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>escape</code></td>
+          <td class="branch-items">escape from <span class="dot">·</span> flee from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> emerge from <span class="dot">·</span> exile from <span class="dot">·</span> alight from <span class="dot">·</span> get off <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conceal from <span class="dot">·</span> hide from <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>protect</code></td>
+          <td class="branch-items">protect from / against <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> defend from / against <span class="dot">·</span> guard against <span class="dot">·</span> safeguard against <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> shield from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> shelter from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> save from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rescue from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> secure from / against <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>get rid of</code></td>
+          <td class="branch-items">dispose of <span class="dot">·</span> get rid of <span class="dot">·</span> do away with <span class="dot">·</span> dispense with <span class="dot">·</span> part with <span class="dot">·</span> cut down on <span class="dot">·</span> cut out <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>recover</code></td>
+          <td class="branch-items">recover from <span class="dot">·</span> get over <span class="dot">·</span> come round <span class="dot">·</span> get through (an exam)</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="cause-effect" data-keywords="busy, involved &amp; dedicated ব্যস্ততা, জড়িত থাকা, নিবেদন being busy takes with / in / at; involvement takes in; dedication takes to. busy: busy at (a desk) · busy in (doing) · busy with (lessons) · busy about (nothing) · occupied with / in ★ absorbed: absorbed in · engrossed in ★ · immersed in ★ · engaged in (activity) / to (be married) · involved in ★ · concerned in / with take part: take part in · participate in ★ · share in ★ · partake of / in · associated in · indulge in ★ · dabble in ★ interfere: interfere in / with ★ · meddle in / with · tamper with ★ persist: persist in ★ · persevere in / with ★ · succeed in ★ · fail in / at ★ · specialize in · major in ★ dedicated: dedicate to · devote to · devoted to · committed to ★ · loyal to · give oneself up to ★ work: work on / at / for (peace) ★ · work over (scripts) · invest in · spend on ★ · waste on ★ deal: deal in (trade) · deal with (handle) · cope with · put up with ★ · get on with ★ · see to ★ · attend to study / job: study at / in (university) · enrol in / at ★ · admit to / into · graduate from ★ · appoint to (post) · promote to ★ · elect to ★ · apply for (post) · in charge of ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>24.</code> Busy, Involved &amp; Dedicated</span>
+            <div class="tags"><span class="tag tag-num">#24</span><span class="tag tag-bn">ব্যস্ততা, জড়িত থাকা, নিবেদন</span><span class="tag tag-count">9 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Being busy takes <strong>with / in / at</strong>; involvement takes <strong>in</strong>; dedication takes <strong>to</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>busy</code></td>
+          <td class="branch-items">busy at (a desk) <span class="dot">·</span> busy in (doing) <span class="dot">·</span> busy with (lessons) <span class="dot">·</span> busy about (nothing) <span class="dot">·</span> occupied with / in <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>absorbed</code></td>
+          <td class="branch-items">absorbed in <span class="dot">·</span> engrossed in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> immersed in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> engaged in (activity) / to (be married) <span class="dot">·</span> involved in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> concerned in / with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>take part</code></td>
+          <td class="branch-items">take part in <span class="dot">·</span> participate in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> share in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> partake of / in <span class="dot">·</span> associated in <span class="dot">·</span> indulge in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> dabble in <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>interfere</code></td>
+          <td class="branch-items">interfere in / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> meddle in / with <span class="dot">·</span> tamper with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>persist</code></td>
+          <td class="branch-items">persist in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> persevere in / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> succeed in <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fail in / at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> specialize in <span class="dot">·</span> major in <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>dedicated</code></td>
+          <td class="branch-items">dedicate to <span class="dot">·</span> devote to <span class="dot">·</span> devoted to <span class="dot">·</span> committed to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> loyal to <span class="dot">·</span> give oneself up to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>work</code></td>
+          <td class="branch-items">work on / at / for (peace) <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> work over (scripts) <span class="dot">·</span> invest in <span class="dot">·</span> spend on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> waste on <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>deal</code></td>
+          <td class="branch-items">deal in (trade) <span class="dot">·</span> deal with (handle) <span class="dot">·</span> cope with <span class="dot">·</span> put up with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> get on with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> see to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> attend to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>study / job</code></td>
+          <td class="branch-items">study at / in (university) <span class="dot">·</span> enrol in / at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> admit to / into <span class="dot">·</span> graduate from <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> appoint to (post) <span class="dot">·</span> promote to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> elect to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> apply for (post) <span class="dot">·</span> in charge of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section><section class="section-block" data-cat="social-speech">
+      <div class="section-title">Social, Blame &amp; Speech</div>
+      <div class="cards">
+        <details class="card" data-cat="social-speech" data-keywords="accusation, blame &amp; responsibility অভিযোগ, দোষারোপ, দায় the crime takes of / with; responsibility takes to (person) and for (act). accuse: accuse of · charge with · charge against (person) · charge on (the innocent) · blame for ★ / blame on ★ · suspect of ★ · suspicious of verdict: guilty of · innocent of ★ · convict of · acquit of · condemn to · sentence to ★ · punish for ★ · fine for · penalty for ★ confess: confess to · admit to ★ · plead guilty to ★ · own up to ★ responsible: responsible to (person) / for (act) · accountable to / for · answerable to / for · account to / for · liable for ★ complain: complain to (person) · complain of (a pain) · complain about (a thing) · complain against (person) revenge: avenge on / for  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>17.</code> Accusation, Blame &amp; Responsibility</span>
+            <div class="tags"><span class="tag tag-num">#17</span><span class="tag tag-bn">অভিযোগ, দোষারোপ, দায়</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">The crime takes <strong>of / with</strong>; responsibility takes <strong>to</strong> (person) and <strong>for</strong> (act).</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>accuse</code></td>
+          <td class="branch-items">accuse of <span class="dot">·</span> charge with <span class="dot">·</span> charge against (person) <span class="dot">·</span> charge on (the innocent) <span class="dot">·</span> blame for <span class="star" title="Extra not in lecture list">★</span> / blame on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> suspect of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> suspicious of</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>verdict</code></td>
+          <td class="branch-items">guilty of <span class="dot">·</span> innocent of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> convict of <span class="dot">·</span> acquit of <span class="dot">·</span> condemn to <span class="dot">·</span> sentence to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> punish for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fine for <span class="dot">·</span> penalty for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>confess</code></td>
+          <td class="branch-items">confess to <span class="dot">·</span> admit to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> plead guilty to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> own up to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>responsible</code></td>
+          <td class="branch-items">responsible to (person) / for (act) <span class="dot">·</span> accountable to / for <span class="dot">·</span> answerable to / for <span class="dot">·</span> account to / for <span class="dot">·</span> liable for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>complain</code></td>
+          <td class="branch-items">complain to (person) <span class="dot">·</span> complain of (a pain) <span class="dot">·</span> complain about (a thing) <span class="dot">·</span> complain against (person)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>revenge</code></td>
+          <td class="branch-items">avenge on / for</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="social-speech" data-keywords="apology, thanks &amp; sympathy ক্ষমা, কৃতজ্ঞতা, সহানুভূতি person takes to / with; the thing takes for / on. apology: apologize to (person) for (act) · apology to / for · excuse for · excuse from / of · pardon for ★ · forgive for ★ · compensate for · make up for ★ · amends for ★ thanks: thank for ★ · thanks to · grateful to (person) for (thing) ★ · thankful to / for ★ · gratitude to / for ★ · obliged to (person) for · indebted to (person) for sympathy: sympathize with · sympathy for / with ★ · pity for ★ · compassion for ★ · feel for ★ · mourn for / over ★ condolence: condole with (person) on (loss) · condolence on ★ praise: congratulate on · congratulations on ★ · compliment on ★ · commend to · worthy of · deserving of  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>18.</code> Apology, Thanks &amp; Sympathy</span>
+            <div class="tags"><span class="tag tag-num">#18</span><span class="tag tag-bn">ক্ষমা, কৃতজ্ঞতা, সহানুভূতি</span><span class="tag tag-count">5 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Person takes <strong>to / with</strong>; the thing takes <strong>for / on</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>apology</code></td>
+          <td class="branch-items">apologize to (person) for (act) <span class="dot">·</span> apology to / for <span class="dot">·</span> excuse for <span class="dot">·</span> excuse from / of <span class="dot">·</span> pardon for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> forgive for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> compensate for <span class="dot">·</span> make up for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> amends for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>thanks</code></td>
+          <td class="branch-items">thank for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> thanks to <span class="dot">·</span> grateful to (person) for (thing) <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> thankful to / for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> gratitude to / for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> obliged to (person) for <span class="dot">·</span> indebted to (person) for</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>sympathy</code></td>
+          <td class="branch-items">sympathize with <span class="dot">·</span> sympathy for / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> pity for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> compassion for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> feel for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> mourn for / over <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>condolence</code></td>
+          <td class="branch-items">condole with (person) on (loss) <span class="dot">·</span> condolence on <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>praise</code></td>
+          <td class="branch-items">congratulate on <span class="dot">·</span> congratulations on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> compliment on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> commend to <span class="dot">·</span> worthy of <span class="dot">·</span> deserving of</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="social-speech" data-keywords="speaking, asking &amp; appealing বলা, চাওয়া, আবেদন the listener takes to / with; the topic takes about / on / of; the thing wanted takes for. speak: speak to / with · talk to / with · talk about / of ★ · converse with · communicate to (news) / with (person) · write to / about ★ · reply to ★ · respond to ★ · hint at ★ · allude to ★ · refer to ★ topic: comment on · remark on / upon ★ · lecture on (subject) / in (language) · touch upon (briefly) · dwell on / upon (at length) · enlarge on ★ · elaborate on ★ · expand on ★ · speculate on / about ★ · argue about consult: consult with (person) on / about · confer with (person) about · deliberate on / upon · correspond with ask: ask for (thing) · ask (person) for (thing) · ask about / after (person) · enquire of (person) about · inquire into (investigate) · request for ★ · demand for (need) · demand from / of (person) appeal: appeal to (person) for (help) · apply to (person) for (post) · apply to (rule: be relevant) · beg of (person) / for (thing) · pray for ★ · plead for / with ★ · call for ★ · call on (visit a person) ★ / call at (visit a place) ★ inform: apprise of · inform of / about ★ · notify of ★ · warn of / about / against ★ · remind of · communicate to no preposition: discuss · tell ★ · mention ★ · answer (a question)  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>19.</code> Speaking, Asking &amp; Appealing</span>
+            <div class="tags"><span class="tag tag-num">#19</span><span class="tag tag-bn">বলা, চাওয়া, আবেদন</span><span class="tag tag-count">7 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">The listener takes <strong>to / with</strong>; the topic takes <strong>about / on / of</strong>; the thing wanted takes <strong>for</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>speak</code></td>
+          <td class="branch-items">speak to / with <span class="dot">·</span> talk to / with <span class="dot">·</span> talk about / of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> converse with <span class="dot">·</span> communicate to (news) / with (person) <span class="dot">·</span> write to / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> reply to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> respond to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> hint at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> allude to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> refer to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>topic</code></td>
+          <td class="branch-items">comment on <span class="dot">·</span> remark on / upon <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> lecture on (subject) / in (language) <span class="dot">·</span> touch upon (briefly) <span class="dot">·</span> dwell on / upon (at length) <span class="dot">·</span> enlarge on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> elaborate on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> expand on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> speculate on / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> argue about</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>consult</code></td>
+          <td class="branch-items">consult with (person) on / about <span class="dot">·</span> confer with (person) about <span class="dot">·</span> deliberate on / upon <span class="dot">·</span> correspond with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>ask</code></td>
+          <td class="branch-items">ask for (thing) <span class="dot">·</span> ask (person) for (thing) <span class="dot">·</span> ask about / after (person) <span class="dot">·</span> enquire of (person) about <span class="dot">·</span> inquire into (investigate) <span class="dot">·</span> request for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> demand for (need) <span class="dot">·</span> demand from / of (person)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>appeal</code></td>
+          <td class="branch-items">appeal to (person) for (help) <span class="dot">·</span> apply to (person) for (post) <span class="dot">·</span> apply to (rule: be relevant) <span class="dot">·</span> beg of (person) / for (thing) <span class="dot">·</span> pray for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> plead for / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> call for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> call on (visit a person) <span class="star" title="Extra not in lecture list">★</span> / call at (visit a place) <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>inform</code></td>
+          <td class="branch-items">apprise of <span class="dot">·</span> inform of / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> notify of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> warn of / about / against <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> remind of <span class="dot">·</span> communicate to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>no preposition</code></td>
+          <td class="branch-items">discuss <span class="dot">·</span> tell <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> mention <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> answer (a question)</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="social-speech" data-keywords="looking, attention, thinking &amp; awareness দেখা, মনোযোগ, চিন্তা, সচেতনতা the target of a look takes at; of attention takes to; of awareness takes of. look at: look at · stare at · gaze at ★ · glance at ★ · glare at ★ · peep at · smile at / on ★ · laugh at · aim at · point at ★ · fire at / upon ★ · throw at ★ look + particle: look for (search) · look after (take care of) · look into (investigate) · look up to (admire) · look down on / upon (despise) · look forward to (await) · look out for ★ · look through ★ · look over ★ · look on / upon (regard) attention: attend to (give heed) · attend on (serve) · pay attention to ★ · take notice of · give heed to ★ · concentrate on · focus on ★ · attentive to · inattentive to ★ · mindful of · heedful of ★ · observant of ★ care: care for (like / bother about) · care of (take care of) · careful of / about · caution against · negligent in / of ★ · neglectful of ★ · careless about ★ · regardless of ★ · forgetful of · oblivious of / to ★ aware: aware of · conscious of · alive to · alert to ★ · sensible of ★ · cognizant of ★ · ignorant of · unaware of ★ · apprised of · informed of ★ · blind to · tactful about think: think of / about ★ · conceive of · dream of / about ★ · wonder about · muse on / over ★ · ponder on / over ★ · reflect on ★ · meditate on ★ · brood over ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>20.</code> Looking, Attention, Thinking &amp; Awareness</span>
+            <div class="tags"><span class="tag tag-num">#20</span><span class="tag tag-bn">দেখা, মনোযোগ, চিন্তা, সচেতনতা</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">The target of a look takes <strong>at</strong>; of attention takes <strong>to</strong>; of awareness takes <strong>of</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>look at</code></td>
+          <td class="branch-items">look at <span class="dot">·</span> stare at <span class="dot">·</span> gaze at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> glance at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> glare at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> peep at <span class="dot">·</span> smile at / on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> laugh at <span class="dot">·</span> aim at <span class="dot">·</span> point at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> fire at / upon <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> throw at <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>look + particle</code></td>
+          <td class="branch-items">look for (search) <span class="dot">·</span> look after (take care of) <span class="dot">·</span> look into (investigate) <span class="dot">·</span> look up to (admire) <span class="dot">·</span> look down on / upon (despise) <span class="dot">·</span> look forward to (await) <span class="dot">·</span> look out for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> look through <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> look over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> look on / upon (regard)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>attention</code></td>
+          <td class="branch-items">attend to (give heed) <span class="dot">·</span> attend on (serve) <span class="dot">·</span> pay attention to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> take notice of <span class="dot">·</span> give heed to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> concentrate on <span class="dot">·</span> focus on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> attentive to <span class="dot">·</span> inattentive to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> mindful of <span class="dot">·</span> heedful of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> observant of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>care</code></td>
+          <td class="branch-items">care for (like / bother about) <span class="dot">·</span> care of (take care of) <span class="dot">·</span> careful of / about <span class="dot">·</span> caution against <span class="dot">·</span> negligent in / of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> neglectful of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> careless about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> regardless of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> forgetful of <span class="dot">·</span> oblivious of / to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>aware</code></td>
+          <td class="branch-items">aware of <span class="dot">·</span> conscious of <span class="dot">·</span> alive to <span class="dot">·</span> alert to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> sensible of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> cognizant of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> ignorant of <span class="dot">·</span> unaware of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> apprised of <span class="dot">·</span> informed of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> blind to <span class="dot">·</span> tactful about</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>think</code></td>
+          <td class="branch-items">think of / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conceive of <span class="dot">·</span> dream of / about <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> wonder about <span class="dot">·</span> muse on / over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> ponder on / over <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> reflect on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> meditate on <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> brood over <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="social-speech" data-keywords="behaviour, attitude &amp; reputation আচরণ, মনোভাব, খ্যাতি behaviour toward a person takes to; a judgement on someone&#x27;s act takes of: it is kind of you. to: kind to · cruel to ★ · rude to · polite to ★ · courteous to ★ · good to ★ · merciful to ★ · generous to / with ★ · obedient to ★ · loyal to · faithful to · true to · friendly to / with ★ · behave towards · mercy on ★ of you: it is kind / unkind / nice / rude / wise / foolish / silly / clever of you ★ (to criticize me) respect: respect for · regard for ★ · consideration for · devotion to ★ · allegiance to · loyalty to ★ · duty to / towards ★ · bound to / by · sacred to yield: bow to · submit to · yield to ★ · surrender to ★ · defer to · give in to ★ reputation: famous for · noted for · notorious for · known for ★ · renowned for ★ · celebrated for ★ · conspicuous for · respected for ★ · popular with (people) / for (reason) · reputation for ★ luck: fortune smiles on ★ · smile at (friendly)  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>25.</code> Behaviour, Attitude &amp; Reputation</span>
+            <div class="tags"><span class="tag tag-num">#25</span><span class="tag tag-bn">আচরণ, মনোভাব, খ্যাতি</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Behaviour toward a person takes <strong>to</strong>; a judgement on someone&#x27;s act takes <strong>of</strong>: <i>it is kind of you</i>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>to</code></td>
+          <td class="branch-items">kind to <span class="dot">·</span> cruel to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> rude to <span class="dot">·</span> polite to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> courteous to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> good to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> merciful to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> generous to / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> obedient to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> loyal to <span class="dot">·</span> faithful to <span class="dot">·</span> true to <span class="dot">·</span> friendly to / with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> behave towards <span class="dot">·</span> mercy on <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>of you</code></td>
+          <td class="branch-items">it is kind / unkind / nice / rude / wise / foolish / silly / clever <strong>of</strong> you <span class="star" title="Extra not in lecture list">★</span> (to criticize me)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>respect</code></td>
+          <td class="branch-items">respect for <span class="dot">·</span> regard for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> consideration for <span class="dot">·</span> devotion to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> allegiance to <span class="dot">·</span> loyalty to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> duty to / towards <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> bound to / by <span class="dot">·</span> sacred to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>yield</code></td>
+          <td class="branch-items">bow to <span class="dot">·</span> submit to <span class="dot">·</span> yield to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> surrender to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> defer to <span class="dot">·</span> give in to <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>reputation</code></td>
+          <td class="branch-items">famous for <span class="dot">·</span> noted for <span class="dot">·</span> notorious for <span class="dot">·</span> known for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> renowned for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> celebrated for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> conspicuous for <span class="dot">·</span> respected for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> popular with (people) / for (reason) <span class="dot">·</span> reputation for <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>luck</code></td>
+          <td class="branch-items">fortune smiles <strong>on</strong> <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> smile <strong>at</strong> (friendly)</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section><section class="section-block" data-cat="place-time-traps">
+      <div class="section-title">Place, Time &amp; Exam Traps</div>
+      <div class="cards">
+        <details class="card" data-cat="place-time-traps" data-keywords="place, direction &amp; motion স্থান, দিক, গতি a point takes at; an enclosed area takes in; a surface takes on; movement inward takes into. at (point): at the airport / station / door / desk / reception · at home · at 10, mehedibag street (house number) · at the crossroads · at the end / bottom of · arrive at (small place) · stay at (hotel) · study at (university) · gather at ★ · call at ★ in (enclosed or large area): in a city / country / room / car / river · in the middle of the lake · in a dormitory · in a small town · in an apartment · arrive in (city, country) · live in · dwell in · abide in · reside in ★ on (surface or line): on the wall / floor / road · on the sixth floor · on the bank of a river · on the island · on the map · on the way · on the thames · on the left / right ★ · on foot · converge on · live on (a street / island) into / onto: go into · bump into · run into · burst into · divide into · translate into · turn into · convert into ★ · flow into (the sea) · fall into · enter into (an agreement) · onto ★ between / among: between = two or named items · among = three or more, unnamed beside / besides: beside = next to · besides = in addition to vertical: over (covering / across: a bridge over the river) · above (higher, not touching) · under (directly below; in control) · below (lower level) · beneath · on top of ★ horizontal: across (side to side) · along (lengthwise: along the river bank) · through (passing within: through a wood) · around ★ · by (beside) · beyond (far side: beyond reach) · behind · ahead of · in front of · opposite ★ · from … to heading for: bound for · head for · leave for · depart for ★ · set off for ★ · towards · to (reach the end of the road) transport: by car / train / plane · on foot · in a car ★ · on a bus ★ · on the 6:45 train jumping &amp; running: jump over (a wall) · leap from … to · spring upon · run along · run after (chase) · run across  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>26.</code> Place, Direction &amp; Motion</span>
+            <div class="tags"><span class="tag tag-num">#26</span><span class="tag tag-bn">স্থান, দিক, গতি</span><span class="tag tag-count">11 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">A point takes <strong>at</strong>; an enclosed area takes <strong>in</strong>; a surface takes <strong>on</strong>; movement inward takes <strong>into</strong>.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>at</code> <span class="branch-note">(point)</span></td>
+          <td class="branch-items">at the airport / station / door / desk / reception <span class="dot">·</span> at home <span class="dot">·</span> at 10, Mehedibag Street (house number) <span class="dot">·</span> at the crossroads <span class="dot">·</span> at the end / bottom of <span class="dot">·</span> arrive at (small place) <span class="dot">·</span> stay at (hotel) <span class="dot">·</span> study at (university) <span class="dot">·</span> gather at <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> call at <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>in</code> <span class="branch-note">(enclosed or large area)</span></td>
+          <td class="branch-items">in a city / country / room / car / river <span class="dot">·</span> in the middle of the lake <span class="dot">·</span> in a dormitory <span class="dot">·</span> in a small town <span class="dot">·</span> in an apartment <span class="dot">·</span> arrive in (city, country) <span class="dot">·</span> live in <span class="dot">·</span> dwell in <span class="dot">·</span> abide in <span class="dot">·</span> reside in <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>on</code> <span class="branch-note">(surface or line)</span></td>
+          <td class="branch-items">on the wall / floor / road <span class="dot">·</span> on the sixth floor <span class="dot">·</span> on the bank of a river <span class="dot">·</span> on the island <span class="dot">·</span> on the map <span class="dot">·</span> on the way <span class="dot">·</span> on the Thames <span class="dot">·</span> on the left / right <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on foot <span class="dot">·</span> converge on <span class="dot">·</span> live on (a street / island)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>into / onto</code></td>
+          <td class="branch-items">go into <span class="dot">·</span> bump into <span class="dot">·</span> run into <span class="dot">·</span> burst into <span class="dot">·</span> divide into <span class="dot">·</span> translate into <span class="dot">·</span> turn into <span class="dot">·</span> convert into <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> flow into (the sea) <span class="dot">·</span> fall into <span class="dot">·</span> enter into (an agreement) <span class="dot">·</span> onto <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>between / among</code></td>
+          <td class="branch-items">between = two or named items <span class="dot">·</span> among = three or more, unnamed</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>beside / besides</code></td>
+          <td class="branch-items">beside = next to <span class="dot">·</span> besides = in addition to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>vertical</code></td>
+          <td class="branch-items">over (covering / across: a bridge over the river) <span class="dot">·</span> above (higher, not touching) <span class="dot">·</span> under (directly below; in control) <span class="dot">·</span> below (lower level) <span class="dot">·</span> beneath <span class="dot">·</span> on top of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>horizontal</code></td>
+          <td class="branch-items">across (side to side) <span class="dot">·</span> along (lengthwise: along the river bank) <span class="dot">·</span> through (passing within: through a wood) <span class="dot">·</span> around <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by (beside) <span class="dot">·</span> beyond (far side: beyond reach) <span class="dot">·</span> behind <span class="dot">·</span> ahead of <span class="dot">·</span> in front of <span class="dot">·</span> opposite <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> from … to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>heading for</code></td>
+          <td class="branch-items">bound for <span class="dot">·</span> head for <span class="dot">·</span> leave for <span class="dot">·</span> depart for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> set off for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> towards <span class="dot">·</span> to (reach the end of the road)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>transport</code></td>
+          <td class="branch-items">by car / train / plane <span class="dot">·</span> on foot <span class="dot">·</span> in a car <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on a bus <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on the 6:45 train</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>jumping &amp; running</code></td>
+          <td class="branch-items">jump over (a wall) <span class="dot">·</span> leap from … to <span class="dot">·</span> spring upon <span class="dot">·</span> run along <span class="dot">·</span> run after (chase) <span class="dot">·</span> run across</td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="place-time-traps" data-keywords="time সময় at = a point; on = a day; in = a period; by = a deadline; for / since = duration / starting point. at: clock time (at 10:30; at 4 o&#x27;clock) · at noon / midday / night · at the moment ★ · at present ★ · at once ★ · at the end of · at the age of ★ · at first / at last · at the weekend · at christmas ★ on: day or date (on monday; on 15 august 1975; on pohela boishakh) · on saturday night · on a rainy day · on time (punctual) · on the dot ★ · on arrival ★ · commence on (day) in: month / year / season (in november; in 1995; in the summer) · in the morning / afternoon / evening · in an hour (from now) · in time (early enough) · in a moment · in the end ★ · in future ★ by / till: by = not later than (by 4 pm; by october; by the end of ★) · till / until = up to (away till monday) · before / after · prior to ★ · previous to ★ · subsequent to ★ · antecedent to for / since / during / within: for + duration (for ages; for a month) · since + starting point · during + event (during the summer) · within = inside a period ★ · throughout ★ · over the weekend ★ · from … to · ahead of schedule ★ begin: commence on (day) / with (prayer) · begin with · start with ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>27.</code> Time</span>
+            <div class="tags"><span class="tag tag-num">#27</span><span class="tag tag-bn">সময়</span><span class="tag tag-count">6 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula"><strong>at</strong> = a point; <strong>on</strong> = a day; <strong>in</strong> = a period; <strong>by</strong> = a deadline; <strong>for / since</strong> = duration / starting point.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>at</code></td>
+          <td class="branch-items">clock time (at 10:30; at 4 o&#x27;clock) <span class="dot">·</span> at noon / midday / night <span class="dot">·</span> at the moment <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at present <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at once <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at the end of <span class="dot">·</span> at the age of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at first / at last <span class="dot">·</span> at the weekend <span class="dot">·</span> at Christmas <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>on</code></td>
+          <td class="branch-items">day or date (on Monday; on 15 August 1975; on Pohela Boishakh) <span class="dot">·</span> on Saturday night <span class="dot">·</span> on a rainy day <span class="dot">·</span> on time (punctual) <span class="dot">·</span> on the dot <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on arrival <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> commence on (day)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>in</code></td>
+          <td class="branch-items">month / year / season (in November; in 1995; in the summer) <span class="dot">·</span> in the morning / afternoon / evening <span class="dot">·</span> in an hour (from now) <span class="dot">·</span> in time (early enough) <span class="dot">·</span> in a moment <span class="dot">·</span> in the end <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in future <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>by / till</code></td>
+          <td class="branch-items">by = not later than (by 4 pm; by October; by the end of <span class="star" title="Extra not in lecture list">★</span>) <span class="dot">·</span> till / until = up to (away till Monday) <span class="dot">·</span> before / after <span class="dot">·</span> prior to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> previous to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> subsequent to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> antecedent to</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>for / since / during / within</code></td>
+          <td class="branch-items">for + duration (for ages; for a month) <span class="dot">·</span> since + starting point <span class="dot">·</span> during + event (during the summer) <span class="dot">·</span> within = inside a period <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> throughout <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> over the weekend <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> from … to <span class="dot">·</span> ahead of schedule <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>begin</code></td>
+          <td class="branch-items">commence on (day) / with (prayer) <span class="dot">·</span> begin with <span class="dot">·</span> start with <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="place-time-traps" data-keywords="means, manner &amp; fixed phrases উপায়, পদ্ধতি, বাক্যাংশ learn these as whole chunks, not by rule. by: by train / bus / post / phone · by hand · by name ★ · by chance / accident / mistake ★ · by heart ★ · by oneself ★ · by far (the best) · by day / night ★ · by dint of · judge by (appearance) with: kill with a stick · cut with a knife ★ · with ease / care ★ · begin with · filled with at: at 60 miles an hour · at full speed · at regular intervals · at a loss (for words) · at ease ★ · at rest ★ · at war / peace ★ · at risk / stake ★ · at least ★ · at hand ★ · at random ★ · at one&#x27;s disposal · at one&#x27;s own cost · at the cost of ★ on: on purpose · on hire · on a diet · on sale · on holiday / business / duty ★ · on credit ★ · on fire ★ · on the whole ★ · on behalf of ★ · on account of ★ · on the contrary ★ in: in cash ★ · in debt · in trouble ★ · in love ★ · in pain ★ · in a hurry ★ · in custody · in public / private ★ · in vain ★ · in charge of ★ · in favour of · in spite of · in case of · in addition to ★ · in front of · in lieu of · in place of ★ · in connection with · in comparison with ★ · in general · in short ★ · in fact ★ · in advance ★ · in return for ★ · in need of ★ · in draft form for / of / from: for sale ★ · for good ★ · for example ★ · for the sake of ★ · for fear of ★ · but for (= if not for) · of late ★ · from time to time ★ out of / under / beyond / without: out of order ★ · out of reach ★ · run out of (time) · under control / pressure ★ · under construction ★ · beyond control / question / means · without doubt ★  " open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>28.</code> Means, Manner &amp; Fixed Phrases</span>
+            <div class="tags"><span class="tag tag-num">#28</span><span class="tag tag-bn">উপায়, পদ্ধতি, বাক্যাংশ</span><span class="tag tag-count">7 clusters</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">Learn these as whole chunks, not by rule.</div><table class="tense-table">
+              <thead><tr><th style="width: 24%;">Preposition / Group</th><th>Collocations &amp; Usage</th></tr></thead>
+              <tbody><tr>
+          <td class="branch-key"><code>by</code></td>
+          <td class="branch-items">by train / bus / post / phone <span class="dot">·</span> by hand <span class="dot">·</span> by name <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by chance / accident / mistake <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by heart <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by oneself <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by far (the best) <span class="dot">·</span> by day / night <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> by dint of <span class="dot">·</span> judge by (appearance)</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>with</code></td>
+          <td class="branch-items">kill with a stick <span class="dot">·</span> cut with a knife <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> with ease / care <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> begin with <span class="dot">·</span> filled with</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>at</code></td>
+          <td class="branch-items">at 60 miles an hour <span class="dot">·</span> at full speed <span class="dot">·</span> at regular intervals <span class="dot">·</span> at a loss (for words) <span class="dot">·</span> at ease <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at rest <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at war / peace <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at risk / stake <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at least <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at hand <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at random <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> at one&#x27;s disposal <span class="dot">·</span> at one&#x27;s own cost <span class="dot">·</span> at the cost of <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>on</code></td>
+          <td class="branch-items">on purpose <span class="dot">·</span> on hire <span class="dot">·</span> on a diet <span class="dot">·</span> on sale <span class="dot">·</span> on holiday / business / duty <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on credit <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on fire <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on the whole <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on behalf of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on account of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> on the contrary <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>in</code></td>
+          <td class="branch-items">in cash <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in debt <span class="dot">·</span> in trouble <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in love <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in pain <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in a hurry <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in custody <span class="dot">·</span> in public / private <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in vain <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in charge of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in favour of <span class="dot">·</span> in spite of <span class="dot">·</span> in case of <span class="dot">·</span> in addition to <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in front of <span class="dot">·</span> in lieu of <span class="dot">·</span> in place of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in connection with <span class="dot">·</span> in comparison with <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in general <span class="dot">·</span> in short <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in fact <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in advance <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in return for <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in need of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> in draft form</td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>for / of / from</code></td>
+          <td class="branch-items">for sale <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> for good <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> for example <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> for the sake of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> for fear of <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> but for (= if not for) <span class="dot">·</span> of late <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> from time to time <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr>
+<tr>
+          <td class="branch-key"><code>out of / under / beyond / without</code></td>
+          <td class="branch-items">out of order <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> out of reach <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> run out of (time) <span class="dot">·</span> under control / pressure <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> under construction <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> beyond control / question / means <span class="dot">·</span> without doubt <span class="star" title="Extra not in lecture list">★</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+        </details><details class="card" data-cat="place-time-traps" data-keywords="exam traps: look-alike pairs পরীক্ষার ফাঁদ these pairs cost marks most often; pick by meaning.  | pair | rule | example | | --- | --- | --- | | between / among | between = two or named items; among = three or more | divide among sons; between france, germany and italy | | beside / besides | beside = next to; besides = in addition to | beside the table; besides giving books, he made notes | | since / for | since + starting point; for + duration | since monday; for twenty days | | in time / on time | in time = early enough; on time = punctual | stopped just in time; the train is on time | | by / till | by = not later than; till = up to | back by 4; away till monday | | arrive at / in | at = small place; in = city or country | arrive at the airport; arrive in dhaka | | at / on / in (place) | at a point; on a surface; in an enclosed area | at the door; on the wall; in the room | | different from | never than; likewise prefer … to | prefer tea to coffee | | compare with / to | with = same kind; to = unlike things | shelley with nazrul; life to a flower | | die of / from / by | of = disease; from = cause; by = suicide | died of cholera; died from overeating | | angry with / at | with = person; at / about = thing | angry with me; angry at my failure | | kind to / of | personal quality → of you | it is unkind of you to criticize me | | born in / of / to | in = place; of = parentage; to = the mother | born in khulna; born of a middle-class family | | blind to / of; dull at / of | to = ignore; of = body part. at = subject; of = sense | blind to his son&#x27;s fault; blind of one eye; dull at english; dull of hearing | | adapt to / for / from | to = adjust; for = made suitable; from = taken from | adapt to new situations; adapted for schoolboys; adapted from gulliver&#x27;s travels | | appear before / to / in | before = in front of (court); to = seem; in = published | appear before the court; it appears to me; appeared in the newspaper | | like / as | like + noun = preposition; as = role | climbed the tree like a cat | | but for | = if it were not for | but for your help, i could not overcome the problem | | except / besides | except (for) = excluding; besides = also | except for rakha, everybody was present | | exception / enter | exception to a rule; enter into an agreement; enter + room (no preposition) | an exception to the rule | | no preposition | discuss · comprise · resemble · reach · marry · approach · mention · obey · contact | discuss the ways of improving english (not discuss about) | phrasal verbs seen in past papers: take over (assume control) · take to (start liking) · take up (begin a hobby) · turn down (reject) · call off (cancel) · check in / out · cut down on (reduce) · carry out (perform) · run out of (exhaust) · give in (surrender) · come round / get over (recover) · hand out (distribute) · fill in / out (a form) · jot down (note) · back up (support) · round off (finish) · pass by · see off ★ · go through (examine)" open>
+          <summary class="card-head">
+            <span class="trigger-word"><code>29.</code> Exam Traps: Look-alike Pairs</span>
+            <div class="tags"><span class="tag tag-num">#29</span><span class="tag tag-bn">পরীক্ষার ফাঁদ</span><span class="tag tag-neg">21 Exam Traps</span></div>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="card-body">
+            <div class="formula">These pairs cost marks most often; pick by meaning.</div><table class="tense-table trap-table"><thead><tr><th>Pair</th><th>Rule</th><th>Example</th></tr></thead><tbody><tr><td class="trap-pair">between / among</td><td>between = two or named items; among = three or more</td><td class="trap-ex">divide among sons; between France, Germany and Italy</td></tr><tr><td class="trap-pair">beside / besides</td><td>beside = next to; besides = in addition to</td><td class="trap-ex">beside the table; besides giving books, he made notes</td></tr><tr><td class="trap-pair">since / for</td><td>since + starting point; for + duration</td><td class="trap-ex">since Monday; for twenty days</td></tr><tr><td class="trap-pair">in time / on time</td><td>in time = early enough; on time = punctual</td><td class="trap-ex">stopped just in time; the train is on time</td></tr><tr><td class="trap-pair">by / till</td><td>by = not later than; till = up to</td><td class="trap-ex">back by 4; away till Monday</td></tr><tr><td class="trap-pair">arrive at / in</td><td>at = small place; in = city or country</td><td class="trap-ex">arrive at the airport; arrive in Dhaka</td></tr><tr><td class="trap-pair">at / on / in (place)</td><td>at a point; on a surface; in an enclosed area</td><td class="trap-ex">at the door; on the wall; in the room</td></tr><tr><td class="trap-pair">different from</td><td>never <i>than</i>; likewise prefer … <strong>to</strong></td><td class="trap-ex">prefer tea to coffee</td></tr><tr><td class="trap-pair">compare with / to</td><td>with = same kind; to = unlike things</td><td class="trap-ex">Shelley with Nazrul; life to a flower</td></tr><tr><td class="trap-pair">die of / from / by</td><td>of = disease; from = cause; by = suicide</td><td class="trap-ex">died of cholera; died from overeating</td></tr><tr><td class="trap-pair">angry with / at</td><td>with = person; at / about = thing</td><td class="trap-ex">angry with me; angry at my failure</td></tr><tr><td class="trap-pair">kind to / of</td><td>personal quality → of you</td><td class="trap-ex">it is unkind of you to criticize me</td></tr><tr><td class="trap-pair">born in / of / to</td><td>in = place; of = parentage; to = the mother</td><td class="trap-ex">born in Khulna; born of a middle-class family</td></tr><tr><td class="trap-pair">blind to / of; dull at / of</td><td>to = ignore; of = body part. at = subject; of = sense</td><td class="trap-ex">blind to his son&#x27;s fault; blind of one eye; dull at English; dull of hearing</td></tr><tr><td class="trap-pair">adapt to / for / from</td><td>to = adjust; for = made suitable; from = taken from</td><td class="trap-ex">adapt to new situations; adapted for schoolboys; adapted from Gulliver&#x27;s Travels</td></tr><tr><td class="trap-pair">appear before / to / in</td><td>before = in front of (court); to = seem; in = published</td><td class="trap-ex">appear before the court; it appears to me; appeared in the newspaper</td></tr><tr><td class="trap-pair">like / as</td><td>like + noun = preposition; as = role</td><td class="trap-ex">climbed the tree like a cat</td></tr><tr><td class="trap-pair">but for</td><td>= if it were not for</td><td class="trap-ex">But for your help, I could not overcome the problem</td></tr><tr><td class="trap-pair">except / besides</td><td>except (for) = excluding; besides = also</td><td class="trap-ex">Except for Rakha, everybody was present</td></tr><tr><td class="trap-pair">exception / enter</td><td>exception <strong>to</strong> a rule; enter into an agreement; enter + room (no preposition)</td><td class="trap-ex">an exception to the rule</td></tr><tr><td class="trap-pair">no preposition</td><td>discuss <span class="dot">·</span> comprise <span class="dot">·</span> resemble <span class="dot">·</span> reach <span class="dot">·</span> marry <span class="dot">·</span> approach <span class="dot">·</span> mention <span class="dot">·</span> obey <span class="dot">·</span> contact</td><td class="trap-ex">discuss the ways of improving English (not <i>discuss about</i>)</td></tr></tbody></table><div class="note"><strong>Phrasal verbs seen in past papers:</strong> take over (assume control) <span class="dot">·</span> take to (start liking) <span class="dot">·</span> take up (begin a hobby) <span class="dot">·</span> turn down (reject) <span class="dot">·</span> call off (cancel) <span class="dot">·</span> check in / out <span class="dot">·</span> cut down on (reduce) <span class="dot">·</span> carry out (perform) <span class="dot">·</span> run out of (exhaust) <span class="dot">·</span> give in (surrender) <span class="dot">·</span> come round / get over (recover) <span class="dot">·</span> hand out (distribute) <span class="dot">·</span> fill in / out (a form) <span class="dot">·</span> jot down (note) <span class="dot">·</span> back up (support) <span class="dot">·</span> round off (finish) <span class="dot">·</span> pass by <span class="dot">·</span> see off <span class="star" title="Extra not in lecture list">★</span> <span class="dot">·</span> go through (examine)</div>
+          </div>
+        </details>
+      </div>
+    </section>
+</div>
+
+<script>
+// Theme toggle
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme-toggle');
+let theme = null;
+try { theme = localStorage.getItem('prep-theme'); } catch(e){}
+if (theme) root.setAttribute('data-theme', theme);
+
+themeBtn.addEventListener('click', () => {
+  const cur = root.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('prep-theme', next); } catch(e){}
+});
+
+// Expand / Collapse all
+const toggleAllBtn = document.getElementById('toggle-all');
+const cards = document.querySelectorAll('.card');
+let allExpanded = true;
+
+toggleAllBtn.addEventListener('click', () => {
+  allExpanded = !allExpanded;
+  cards.forEach(c => {
+    if (allExpanded) c.setAttribute('open', '');
+    else c.removeAttribute('open');
+  });
+  toggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+});
+
+// Category filter
+const catBtns = document.querySelectorAll('.cat-btn');
+const sections = document.querySelectorAll('.section-block');
+let activeCat = 'all';
+
+catBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    catBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+// Search
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+
+  cards.forEach(card => {
+    const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+    const kw = (card.dataset.keywords || '') + ' ' + card.textContent;
+    const qMatch = !q || kw.toLowerCase().includes(q);
+    card.hidden = !(catMatch && qMatch);
+    if (q && qMatch) card.setAttribute('open', '');
+  });
+
+  sections.forEach(sec => {
+    const cat = sec.dataset.cat;
+    const catOk = activeCat === 'all' || cat === activeCat;
+    const hasVisible = [...sec.querySelectorAll('.card')].some(c => !c.hidden);
+    sec.hidden = !catOk || !hasVisible;
+  });
+
+  const anyVisible = [...cards].some(c => !c.hidden);
+  document.getElementById('no-results').style.display = anyVisible ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
