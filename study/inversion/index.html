@@ -1,1 +1,753 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>English Inversion Structures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 
+<style>
+/* Layout: sticky nav + scrollable content; cards per trigger word */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface2: #f0ede6;
+  --border: #e2ddd5;
+  --fg: #1a1714;
+  --fg2: #5a534a;
+  --accent: #c0392b;
+  --accent2: #e8927c;
+  --accent-bg: #fdf2f0;
+  --code-bg: #1e1b18;
+  --code-fg: #f0ede6;
+  --highlight: #fff3c4;
+  --tag-invert: #1a1714;
+  --tag-invert-fg: #f7f6f3;
+  --tag-neg: #c0392b;
+  --tag-neg-fg: #fff;
+  --tag-so: #2563eb;
+  --tag-so-fg: #fff;
+  --tag-here: #16a34a;
+  --tag-here-fg: #fff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18160f;
+    --surface: #231f17;
+    --surface2: #2d2820;
+    --border: #3d3830;
+    --fg: #f0ede6;
+    --fg2: #a89f92;
+    --accent: #e8927c;
+    --accent2: #c0392b;
+    --accent-bg: #2a1a17;
+    --code-bg: #0e0c08;
+    --code-fg: #e8e2d8;
+    --highlight: #3d3010;
+    --tag-invert: #f0ede6;
+    --tag-invert-fg: #18160f;
+    --tag-neg: #e8927c;
+    --tag-neg-fg: #18160f;
+    --tag-so: #60a5fa;
+    --tag-so-fg: #18160f;
+    --tag-here: #4ade80;
+    --tag-here-fg: #18160f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18160f;
+  --surface: #231f17;
+  --surface2: #2d2820;
+  --border: #3d3830;
+  --fg: #f0ede6;
+  --fg2: #a89f92;
+  --accent: #e8927c;
+  --accent2: #c0392b;
+  --accent-bg: #2a1a17;
+  --code-bg: #0e0c08;
+  --code-fg: #e8e2d8;
+  --highlight: #3d3010;
+  --tag-invert: #f0ede6;
+  --tag-invert-fg: #18160f;
+  --tag-neg: #e8927c;
+  --tag-neg-fg: #18160f;
+  --tag-so: #60a5fa;
+  --tag-so-fg: #18160f;
+  --tag-here: #4ade80;
+  --tag-here-fg: #18160f;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ── Header ── */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 110;
+  background: var(--bg);
+}
+
+.site-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.site-header h1 span { color: var(--accent); }
+
+.search-wrap {
+  flex: 1;
+  min-width: 160px;
+  max-width: 320px;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap input::placeholder { color: var(--fg2); }
+
+.theme-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--fg2);
+  line-height: 1;
+  white-space: nowrap;
+}
+.theme-btn:hover { color: var(--fg); }
+
+/* ── Category nav ── */
+.cat-nav {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.cat-nav::-webkit-scrollbar { display: none; }
+
+.cat-btn {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--fg2);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.15s;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Main layout ── */
+.main { padding-block: 1.5rem 3rem; }
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 2.5rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-title:first-child { margin-top: 0; }
+
+/* ── Cards ── */
+.cards { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.card:hover { box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 10%, transparent); }
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+.card-head::-webkit-details-marker { display: none; }
+
+.trigger-word {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  min-width: 110px;
+}
+.trigger-word code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+}
+.tag-inv { background: var(--tag-invert); color: var(--tag-invert-fg); }
+.tag-neg { background: var(--tag-neg); color: var(--tag-neg-fg); }
+.tag-so  { background: var(--tag-so);  color: var(--tag-so-fg); }
+.tag-here { background: var(--tag-here); color: var(--tag-here-fg); }
+.tag-cond { background: var(--surface2); color: var(--fg2); border: 1px solid var(--border); }
+.tag-tense { background: var(--highlight); color: var(--fg); }
+
+.chevron {
+  color: var(--fg2);
+  font-size: 0.75rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+details[open] .chevron { transform: rotate(90deg); }
+
+.card-body { padding: 0 1rem 1rem; border-top: 1px solid var(--border); }
+
+/* ── Structure formula ── */
+.formula {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 7px;
+  margin: 0.75rem 0 0.5rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.f-trigger { color: #e8927c; font-weight: 600; }
+.f-aux    { color: #7dd3fc; }
+.f-sub    { color: #86efac; }
+.f-verb   { color: #fde68a; }
+.f-rest   { color: #cbd5e1; }
+.f-note   { color: #94a3b8; font-style: italic; }
+
+/* ── Tense table ── */
+.tense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0.5rem 0;
+}
+.tense-table th {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.tense-table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.tense-table tr:last-child td { border-bottom: none; }
+.tense-table .normal { color: var(--fg2); font-size: 0.78rem; }
+.tense-table .inverted { color: var(--fg); font-weight: 500; }
+.tense-table em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+/* ── Notes ── */
+.note {
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.82rem;
+  color: var(--fg2);
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+.note strong { color: var(--fg); }
+
+/* ── Noun/Pronoun difference box ── */
+.diff-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+@media (max-width: 480px) { .diff-box { grid-template-columns: 1fr; } }
+.diff-cell {
+  background: var(--surface2);
+  border-radius: 7px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.82rem;
+}
+.diff-cell h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  margin-bottom: 0.4rem;
+}
+.diff-cell p { color: var(--fg); line-height: 1.6; }
+.diff-cell .ex { color: var(--fg2); font-size: 0.78rem; margin-top: 0.3rem; }
+.hl { background: var(--highlight); padding: 0.05em 0.2em; border-radius: 3px; }
+
+/* ── No results ── */
+#no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--fg2);
+  font-size: 0.9rem;
+  display: none;
+}
+
+/* ── Hidden ── */
+.card[hidden] { display: none; }
+.section-block[hidden] { display: none; }
+</style>
+
+<header class="site-header">
+  <h1>English <span>Inversion</span> Guide</h1>
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search triggers or examples…" autocomplete="off">
+  </div>
+  <button class="theme-btn" id="theme-toggle">◑ Theme</button>
+</header>
+
+<div class="cat-nav" id="cat-nav">
+  <button class="cat-btn active" data-cat="all">All</button>
+  <button class="cat-btn" data-cat="neg">Negative Adverbs</button>
+  <button class="cat-btn" data-cat="only">Only…</button>
+  <button class="cat-btn" data-cat="so-such">So / Such</button>
+  <button class="cat-btn" data-cat="here-there">Here / There</button>
+  <button class="cat-btn" data-cat="neither-so">Neither / So</button>
+</div>
+
+<div class="main">
+  <div id="no-results">No matching triggers found.</div>
+
+  <!-- ═══════════════ NEGATIVE ADVERBS ═══════════════ -->
+  <section class="section-block" data-cat="neg">
+    <div class="section-title">Negative &amp; Restrictive Adverbs</div>
+    <div class="cards">
+
+      <!-- NEVER -->
+      <details class="card" data-cat="neg" data-keywords="never negative">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Never</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Negative</span><span class="tag tag-tense">All Tenses</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">Never</span> + <span class="f-aux">aux/modal</span> + <span class="f-sub">subject</span> + <span class="f-verb">base verb</span> + <span class="f-rest">…</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Tense</th><th>Normal</th><th>Inverted</th></tr></thead>
+            <tbody>
+              <tr><td>Simple Present</td><td class="normal">He never speaks rudely.</td><td class="inverted"><em>Never</em> does he speak rudely.</td></tr>
+              <tr><td>Simple Past</td><td class="normal">She never lied to us.</td><td class="inverted"><em>Never</em> did she lie to us.</td></tr>
+              <tr><td>Present Perfect</td><td class="normal">I have never seen such courage.</td><td class="inverted"><em>Never</em> have I seen such courage.</td></tr>
+              <tr><td>Past Perfect</td><td class="normal">They had never felt so lost.</td><td class="inverted"><em>Never</em> had they felt so lost.</td></tr>
+              <tr><td>Future</td><td class="normal">He will never forget this.</td><td class="inverted"><em>Never</em> will he forget this.</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><strong>Register:</strong> Formal / literary. Used for strong emphasis of an absolute negative.</div>
+        </div>
+      </details>
+
+      <!-- NO SOONER -->
+      <details class="card" data-cat="neg" data-keywords="no sooner than hardly scarcely barely">
+        <summary class="card-head">
+          <span class="trigger-word"><code>No sooner</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Paired: …than</span><span class="tag tag-tense">Past / Past Perf</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">No sooner</span> + <span class="f-aux">had</span> + <span class="f-sub">subject</span> + <span class="f-verb">past participle</span> + <span class="f-rest">…</span> <span class="f-note">than</span> + <span class="f-rest">clause (simple past)</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Pattern</th><th>Normal</th><th>Inverted</th></tr></thead>
+            <tbody>
+              <tr><td>Past Perf + Past</td><td class="normal">As soon as I had sat down, the phone rang.</td><td class="inverted"><em>No sooner</em> had I sat down than the phone rang.</td></tr>
+              <tr><td>Past + Past</td><td class="normal">He had just arrived when it started raining.</td><td class="inverted"><em>No sooner</em> had he arrived than it started raining.</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><strong>Key rule:</strong> Always paired with <strong>than</strong> (not "when"). The first clause uses past perfect + inversion; the result clause uses simple past.</div>
+        </div>
+      </details>
+
+      <!-- HARDLY / SCARCELY / BARELY -->
+      <details class="card" data-cat="neg" data-keywords="hardly scarcely barely when before">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Hardly / Scarcely / Barely</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Paired: …when/before</span><span class="tag tag-tense">Past Perf</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">Hardly / Scarcely / Barely</span> + <span class="f-aux">had</span> + <span class="f-sub">subject</span> + <span class="f-verb">past participle</span> + <span class="f-rest">…</span> <span class="f-note">when / before</span> + <span class="f-rest">clause (simple past)</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Trigger</th><th>Paired with</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Hardly</td><td>when / before</td><td class="inverted"><em>Hardly</em> had she spoken when the lights went out.</td></tr>
+              <tr><td>Scarcely</td><td>when / before</td><td class="inverted"><em>Scarcely</em> had he left before it began to snow.</td></tr>
+              <tr><td>Barely</td><td>when / before</td><td class="inverted"><em>Barely</em> had the match started when the referee blew his whistle.</td></tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <strong>Contrast with No sooner:</strong><br>
+            • <em>No sooner … than</em> (always "than")<br>
+            • <em>Hardly / Scarcely / Barely … when / before</em> (never "than")
+          </div>
+        </div>
+      </details>
+
+      <!-- RARELY / SELDOM -->
+      <details class="card" data-cat="neg" data-keywords="rarely seldom">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Rarely / Seldom</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Negative</span><span class="tag tag-tense">All Tenses</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">Rarely / Seldom</span> + <span class="f-aux">aux/modal</span> + <span class="f-sub">subject</span> + <span class="f-verb">base verb</span> + <span class="f-rest">…</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Tense</th><th>Normal</th><th>Inverted</th></tr></thead>
+            <tbody>
+              <tr><td>Simple Present</td><td class="normal">She rarely complains about anything.</td><td class="inverted"><em>Rarely</em> does she complain about anything.</td></tr>
+              <tr><td>Simple Past</td><td class="normal">He seldom visited his relatives.</td><td class="inverted"><em>Seldom</em> did he visit his relatives.</td></tr>
+              <tr><td>Present Perfect</td><td class="normal">We have rarely seen such dedication.</td><td class="inverted"><em>Rarely</em> have we seen such dedication.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- NOT ONCE / NOT UNTIL / AT NO TIME / BY NO MEANS / IN NO WAY -->
+      <details class="card" data-cat="neg" data-keywords="not once not until at no time by no means in no way nowhere little">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Not once / Nowhere / Little / At no time / By no means / In no way</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Negative</span><span class="tag tag-tense">All Tenses</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">[Neg phrase]</span> + <span class="f-aux">aux</span> + <span class="f-sub">subject</span> + <span class="f-verb">base verb</span> + <span class="f-rest">…</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Trigger</th><th>Inverted Example</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Not once</td><td class="inverted"><em>Not once</em> did he apologise.</td><td>Emphatic frequency denial</td></tr>
+              <tr><td>Not until + time</td><td class="inverted"><em>Not until midnight</em> did she arrive.</td><td>Delay emphasis; see "Only until" too</td></tr>
+              <tr><td>At no time</td><td class="inverted"><em>At no time</em> was the building unattended.</td><td>Formal / legal register</td></tr>
+              <tr><td>By no means</td><td class="inverted"><em>By no means</em> is this acceptable.</td><td>= "not at all"</td></tr>
+              <tr><td>In no way</td><td class="inverted"><em>In no way</em> does this affect your rights.</td><td>Formal denial</td></tr>
+              <tr><td>Nowhere</td><td class="inverted"><em>Nowhere</em> could we find a solution.</td><td>Place negation</td></tr>
+              <tr><td>Little</td><td class="inverted"><em>Little</em> did he know what awaited him.</td><td>"Little" as degree-negative; very literary</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><strong>Not only … but (also):</strong> <em>Not only</em> did she win the race, but she also broke the record. The second clause uses normal word order (but + subject + verb).</div>
+        </div>
+      </details>
+
+    </div><!-- /cards -->
+  </section>
+
+  <!-- ═══════════════ ONLY… ═══════════════ -->
+  <section class="section-block" data-cat="only">
+    <div class="section-title">Only + Adverbial / Conjunction</div>
+    <div class="cards">
+
+      <details class="card" data-cat="only" data-keywords="only then only after only because only recently only if only until only in only on only at only by">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Only…</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Main clause</span><span class="tag tag-tense">All Tenses</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="note" style="margin-top:0;margin-bottom:0.75rem"><strong>Key rule:</strong> Inversion applies to the <em>main clause only</em>. The subordinate clause (after "only because", "only if", etc.) keeps normal word order.</div>
+          <table class="tense-table">
+            <thead><tr><th>Trigger</th><th>Inverted Main Clause</th></tr></thead>
+            <tbody>
+              <tr><td>Only then</td><td class="inverted"><em>Only then</em> did he realise his mistake.</td></tr>
+              <tr><td>Only after + clause</td><td class="inverted"><em>Only after</em> she had apologised did they forgive her.</td></tr>
+              <tr><td>Only because + clause</td><td class="inverted"><em>Only because</em> he studied hard did he pass.</td></tr>
+              <tr><td>Only recently</td><td class="inverted"><em>Only recently</em> has the government acknowledged this.</td></tr>
+              <tr><td>Only if + clause</td><td class="inverted"><em>Only if</em> you work hard will you succeed.</td></tr>
+              <tr><td>Only until + clause</td><td class="inverted"><em>Only until</em> the last moment did she hesitate.</td></tr>
+              <tr><td>Only in + noun phrase</td><td class="inverted"><em>Only in</em> this city can you find such food.</td></tr>
+              <tr><td>Only on + noun phrase</td><td class="inverted"><em>Only on</em> weekdays does the library open early.</td></tr>
+              <tr><td>Only at + noun phrase</td><td class="inverted"><em>Only at</em> night does the temperature drop.</td></tr>
+              <tr><td>Only by + gerund</td><td class="inverted"><em>Only by</em> working together can we solve this.</td></tr>
+            </tbody>
+          </table>
+          <div class="formula"><span class="f-trigger">Only [adverbial]</span> + <span class="f-aux">aux</span> + <span class="f-sub">subject</span> + <span class="f-verb">base verb</span><br><span class="f-note">Sub-clause: normal order → Only after [sub-clause NORMAL], inversion follows</span></div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ SO / SUCH ═══════════════ -->
+  <section class="section-block" data-cat="so-such">
+    <div class="section-title">So … that / Such … that</div>
+    <div class="cards">
+
+      <details class="card" data-cat="so-such" data-keywords="so that such">
+        <summary class="card-head">
+          <span class="trigger-word"><code>So … that / Such …</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-so">Degree</span><span class="tag tag-tense">All Tenses</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula">
+            <span class="f-trigger">So</span> + <span class="f-rest">adj/adv</span> + <span class="f-aux">aux</span> + <span class="f-sub">subject</span> + <span class="f-verb">base verb</span> + <span class="f-rest">… that …</span><br>
+            <span class="f-trigger">Such</span> + <span class="f-rest">was/were</span> + <span class="f-rest">noun phrase</span> + <span class="f-rest">that …</span>
+          </div>
+          <table class="tense-table">
+            <thead><tr><th>Pattern</th><th>Normal</th><th>Inverted</th></tr></thead>
+            <tbody>
+              <tr><td>So + adj + be</td><td class="normal">The storm was so severe that schools closed.</td><td class="inverted"><em>So</em> severe was the storm that schools closed.</td></tr>
+              <tr><td>So + adv + verb</td><td class="normal">He ran so fast that no one could catch him.</td><td class="inverted"><em>So</em> fast did he run that no one could catch him.</td></tr>
+              <tr><td>Such + was/were</td><td class="normal">Her dedication was such that she worked nights.</td><td class="inverted"><em>Such</em> was her dedication that she worked nights.</td></tr>
+              <tr><td>Such + noun</td><td class="normal">There was such chaos that we left early.</td><td class="inverted"><em>Such</em> was the chaos that we left early.</td></tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <strong>So:</strong> fronted adjective/adverb → aux inversion.<br>
+            <strong>Such:</strong> fronted noun phrase → <em>was/were</em> comes before subject.
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ HERE / THERE ═══════════════ -->
+  <section class="section-block" data-cat="here-there">
+    <div class="section-title">Here / There (Noun vs Pronoun)</div>
+    <div class="cards">
+
+      <details class="card" data-cat="here-there" data-keywords="here there noun pronoun">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Here / There</code></span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-here">Place</span><span class="tag tag-tense">Present / Past</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="note" style="margin-top:0;margin-bottom:0.75rem"><strong>Critical distinction:</strong> Subject type (noun vs pronoun) changes the word order.</div>
+          <div class="diff-box">
+            <div class="diff-cell">
+              <h4>🔵 Noun subject → Full inversion</h4>
+              <p>Here / There + <span class="hl">verb</span> + <span class="hl">noun subject</span></p>
+              <p class="ex">Here <em>comes</em> <em>the bus</em>.</p>
+              <p class="ex">There <em>goes</em> <em>my last chance</em>.</p>
+              <p class="ex">Here <em>stood</em> <em>the old castle</em>.</p>
+            </div>
+            <div class="diff-cell">
+              <h4>🟠 Pronoun subject → No inversion</h4>
+              <p>Here / There + <span class="hl">pronoun</span> + <span class="hl">verb</span></p>
+              <p class="ex">Here <em>it comes</em>. (NOT: Here comes it.)</p>
+              <p class="ex">There <em>she goes</em>. (NOT: There goes she.)</p>
+              <p class="ex">Here <em>we are</em>. (NOT: Here are we.)</p>
+            </div>
+          </div>
+          <div class="formula"><span class="f-note">Noun:</span>   Here/There + <span class="f-verb">V</span> + <span class="f-sub">Noun</span><br><span class="f-note">Pronoun:</span> Here/There + <span class="f-sub">Pro</span> + <span class="f-verb">V</span></div>
+          <div class="note"><strong>Verbs used:</strong> Typically intransitive movement or existence verbs: come, go, stand, lie, sit, hang, be, appear, run, fall. <strong>Not used</strong> with transitive verbs taking an object.</div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ NEITHER / SO ═══════════════ -->
+  <section class="section-block" data-cat="neither-so">
+    <div class="section-title">Agreement: Neither … / So …</div>
+    <div class="cards">
+
+      <details class="card" data-cat="neither-so" data-keywords="neither nor so did too agreement">
+        <summary class="card-head">
+          <span class="trigger-word"><code>Neither / Nor</code> (negative agreement)</span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-neg">Negative</span><span class="tag tag-tense">Matches main</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">Neither / Nor</span> + <span class="f-aux">aux</span> + <span class="f-sub">new subject</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Statement</th><th>Agreement (inverted)</th></tr></thead>
+            <tbody>
+              <tr><td class="normal">I did not eat anything.</td><td class="inverted"><em>Neither / Nor did she.</em></td></tr>
+              <tr><td class="normal">He can't swim.</td><td class="inverted"><em>Neither can I.</em></td></tr>
+              <tr><td class="normal">She hasn't arrived.</td><td class="inverted"><em>Nor has he.</em></td></tr>
+              <tr><td class="normal">They weren't ready.</td><td class="inverted"><em>Neither were we.</em></td></tr>
+              <tr><td class="normal">I will not be attending.</td><td class="inverted"><em>Neither will Tom.</em></td></tr>
+            </tbody>
+          </table>
+          <div class="note"><strong>Rule:</strong> The auxiliary in the agreement clause <em>matches the tense</em> of the original statement. Use the same auxiliary (or "do/does/did" for simple tenses).</div>
+        </div>
+      </details>
+
+      <details class="card" data-cat="neither-so" data-keywords="so did too positive agreement">
+        <summary class="card-head">
+          <span class="trigger-word"><code>So</code> (positive agreement)</span>
+          <div class="tags"><span class="tag tag-inv">Full Inversion</span><span class="tag tag-so">Positive</span><span class="tag tag-tense">Matches main</span></div>
+          <span class="chevron">›</span>
+        </summary>
+        <div class="card-body">
+          <div class="formula"><span class="f-trigger">So</span> + <span class="f-aux">aux</span> + <span class="f-sub">new subject</span></div>
+          <table class="tense-table">
+            <thead><tr><th>Statement</th><th>Agreement (inverted)</th></tr></thead>
+            <tbody>
+              <tr><td class="normal">I ate dinner.</td><td class="inverted"><em>So did she.</em></td></tr>
+              <tr><td class="normal">He can play piano.</td><td class="inverted"><em>So can I.</em></td></tr>
+              <tr><td class="normal">She has finished.</td><td class="inverted"><em>So has he.</em></td></tr>
+              <tr><td class="normal">They were tired.</td><td class="inverted"><em>So were we.</em></td></tr>
+              <tr><td class="normal">I will come.</td><td class="inverted"><em>So will Tom.</em></td></tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <strong>So vs Neither:</strong> Both use inversion. "So" agrees with positive statements; "Neither/Nor" with negative ones. Never say "So did not she" or "Neither ate she"—the auxiliary carries the negative/positive meaning, not an extra word.
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+</div><!-- /main -->
+
+<script>
+// Theme toggle
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme-toggle');
+let theme = null;
+try { theme = localStorage.getItem('inv-theme'); } catch(e){}
+if (theme) root.setAttribute('data-theme', theme);
+
+themeBtn.addEventListener('click', () => {
+  const cur = root.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('inv-theme', next); } catch(e){}
+});
+
+// Category filter
+const catBtns = document.querySelectorAll('.cat-btn');
+const sections = document.querySelectorAll('.section-block');
+const cards = document.querySelectorAll('.card');
+let activeCat = 'all';
+
+catBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    catBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+// Search
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+
+  cards.forEach(card => {
+    const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+    const kw = (card.dataset.keywords || '') + ' ' + card.textContent;
+    const qMatch = !q || kw.toLowerCase().includes(q);
+    card.hidden = !(catMatch && qMatch);
+  });
+
+  // Hide/show section blocks
+  sections.forEach(sec => {
+    const cat = sec.dataset.cat;
+    const catOk = activeCat === 'all' || cat === activeCat;
+    const hasVisible = [...sec.querySelectorAll('.card')].some(c => !c.hidden);
+    sec.hidden = !catOk || !hasVisible;
+  });
+
+  // No results message
+  const anyVisible = [...cards].some(c => !c.hidden);
+  document.getElementById('no-results').style.display = anyVisible ? 'none' : 'block';
+}
+</script>
+
+</body></html>
